@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+.DS_Store
+.idea/
+.vscode/
+.pytest_cache/
+runs/
+*.cache.jsonl
+llm_cache.jsonl

@@ -1,0 +1,5784 @@
+{
+ "about": "Pseudonymized replay of test scenario 947, the case study of the paper (Sec. 6.6, Appendix C). employer: the agribusiness posting ranks the 38 candidates (of 40) that the LLM evaluated; seeker: the realized hire B ranks its 20 postings. Each counterpart keeps the recorded Qwen3.5-9B output (six scores in the side's axis order, holistic position h) and its view: what scopes and pair features read, as of the start of the realized hire (history oldest first; employer side without the posting's own (company, role)). Pseudonymized: candidates A-E as in the paper, else c<h>; postings by role slug; companies org-1, org-2, ... by first appearance; no names, user ids, company ids or dates; current salaries rounded to the nearest 1,000 (c16 to a multiple of 500, as 1,000 would cross a scope bound), and 29 of the 30 salary-band edges of the postings the paper does not show likewise (the rest would cross one). Minimized: a history entry keeps its company or role only where it equals that of a posting in the call, its role family and seniority only as the last entry; display keeps the paper's row labels, rationale only A's evidence (quoted in the paper). reference.<side>[id] is what this package computes with the shipped library (skill_match exact): scope features, pair features, u and rank under beta (u, rank) and beta_cross_industry (u_cross_industry, rank_cross_industry); agents: features only. Only A differs from the original experiment: two of its jobs share the latest start date, and j2j reads the last (u +0.00086 / +0.00099).",
+ "scenario": 947,
+ "employer": {
+  "call": "E|947|social-media-marketing",
+  "industry": "11",
+  "gt": "B",
+  "agent": {
+   "id": "social-media-marketing",
+   "company": "org-1",
+   "role": "social media marketing",
+   "role_family": "13",
+   "naics2": "11",
+   "seniority": 1,
+   "company_scale": "Small(50-200)",
+   "salary_low": 33600,
+   "salary_high": 50300,
+   "work_intensity": "moderate",
+   "core_skill_requirements": [
+    "Social Media Management",
+    "Content Copywriting",
+    "Canva & Graphic Design",
+    "Basic Video Editing",
+    "Social Analytics",
+    "Community Management"
+   ]
+  },
+  "counterparts": [
+   {
+    "id": "A",
+    "h": 1,
+    "scores": [
+     9,
+     7,
+     9,
+     9,
+     9,
+     8
+    ],
+    "rationale": "Perfect fit: Agribusiness background, direct social media role at a seed company, and entry-level seniority.",
+    "view": {
+     "id": "A",
+     "degree": "master",
+     "skills": [
+      "community outreach",
+      "customer service",
+      "editing",
+      "event planning",
+      "fundraising"
+     ],
+     "salary": 28000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "62",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": "social media marketing",
+       "role_family": null,
+       "naics2": "11",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "13",
+       "naics2": null,
+       "seniority": 1
+      }
+     ]
+    },
+    "display": {
+     "label": "A"
+    }
+   },
+   {
+    "id": "B",
+    "h": 2,
+    "scores": [
+     8,
+     8,
+     8,
+     8,
+     8,
+     6
+    ],
+    "rationale": null,
+    "view": {
+     "id": "B",
+     "degree": "bachelor",
+     "skills": [
+      "advertising",
+      "customer service",
+      "digital marketing",
+      "event planning",
+      "facebook"
+     ],
+     "salary": 59000,
+     "history": [
+      {
+       "company": null,
+       "role": "social media marketing",
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "92",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "44",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "45",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "31",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "32",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "27",
+       "naics2": "71",
+       "seniority": 1
+      }
+     ]
+    },
+    "display": {
+     "label": "B (realized)"
+    }
+   },
+   {
+    "id": "C",
+    "h": 3,
+    "scores": [
+     9,
+     6,
+     7,
+     5,
+     5,
+     5
+    ],
+    "rationale": null,
+    "view": {
+     "id": "C",
+     "degree": "bachelor",
+     "skills": [
+      "cashiering",
+      "customer service",
+      "data analysis",
+      "leadership",
+      "management"
+     ],
+     "salary": 150000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "11",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "11",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "27",
+       "naics2": null,
+       "seniority": 4
+      }
+     ]
+    },
+    "display": {
+     "label": "C"
+    }
+   },
+   {
+    "id": "D",
+    "h": 4,
+    "scores": [
+     8,
+     7,
+     8,
+     5,
+     5,
+     5
+    ],
+    "rationale": null,
+    "view": {
+     "id": "D",
+     "degree": "bachelor",
+     "skills": [
+      "advertising",
+      "blogger",
+      "blogging",
+      "customer service",
+      "digital marketing"
+     ],
+     "salary": 177000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": "social media marketing",
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": "social media marketing",
+       "role_family": null,
+       "naics2": "11",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "42",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "72",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "27",
+       "naics2": "51",
+       "seniority": 5
+      }
+     ]
+    },
+    "display": {
+     "label": "D"
+    }
+   },
+   {
+    "id": "c05",
+    "h": 5,
+    "scores": [
+     7,
+     6,
+     6,
+     5,
+     5,
+     4
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c05",
+     "degree": "bachelor",
+     "skills": [
+      "blogging",
+      "community outreach",
+      "editing",
+      "event management",
+      "event planning"
+     ],
+     "salary": 73000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "81",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": "social media marketing",
+       "role_family": null,
+       "naics2": "11",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "81",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "81",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "27",
+       "naics2": "71",
+       "seniority": 5
+      }
+     ]
+    }
+   },
+   {
+    "id": "E",
+    "h": 6,
+    "scores": [
+     6,
+     7,
+     7,
+     6,
+     6,
+     5
+    ],
+    "rationale": null,
+    "view": {
+     "id": "E",
+     "degree": "master",
+     "skills": [
+      "advertising",
+      "blogging",
+      "brand development",
+      "brand management",
+      "business development"
+     ],
+     "salary": 36000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "48",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "81",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "62",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "81",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": "social media marketing",
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "51",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": "social media marketing",
+       "role_family": null,
+       "naics2": "48",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": "social media marketing",
+       "role_family": "13",
+       "naics2": "48",
+       "seniority": 3
+      }
+     ]
+    },
+    "display": {
+     "label": "E"
+    }
+   },
+   {
+    "id": "c07",
+    "h": 7,
+    "scores": [
+     7,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c07",
+     "degree": "bachelor",
+     "skills": [
+      "account management",
+      "advertising",
+      "business development",
+      "customer service",
+      "facebook"
+     ],
+     "salary": 83000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "32",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "31",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "31",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "42",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "42",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "42",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "42",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "31",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "42",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "41",
+       "naics2": "42",
+       "seniority": 4
+      }
+     ]
+    }
+   },
+   {
+    "id": "c08",
+    "h": 8,
+    "scores": [
+     6,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c08",
+     "degree": "master",
+     "skills": [
+      "petrel",
+      "customer service",
+      "data analysis",
+      "earth science",
+      "geology"
+     ],
+     "salary": 131000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "21",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "11",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "17",
+       "naics2": "11",
+       "seniority": 3
+      }
+     ]
+    }
+   },
+   {
+    "id": "c09",
+    "h": 9,
+    "scores": [
+     8,
+     5,
+     6,
+     6,
+     6,
+     5
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c09",
+     "degree": "associate",
+     "skills": [
+      "accounting",
+      "administrative assistants",
+      "bookkeeping",
+      "budgets",
+      "customer service"
+     ],
+     "salary": 82000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "11",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "43",
+       "naics2": "52",
+       "seniority": 4
+      }
+     ]
+    }
+   },
+   {
+    "id": "c10",
+    "h": 10,
+    "scores": [
+     7,
+     5,
+     6,
+     6,
+     6,
+     4
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c10",
+     "degree": "associate",
+     "skills": [
+      "account management",
+      "cold calling",
+      "customer retention",
+      "customer satisfaction",
+      "customer service"
+     ],
+     "salary": 61000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "56",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "41",
+       "naics2": "42",
+       "seniority": 1
+      }
+     ]
+    }
+   },
+   {
+    "id": "c11",
+    "h": 11,
+    "scores": [
+     4,
+     4,
+     4,
+     2,
+     3,
+     4
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c11",
+     "degree": "associate",
+     "skills": [
+      "apparel",
+      "cashiering",
+      "compliance",
+      "customer experience",
+      "customer service"
+     ],
+     "salary": 62000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "52",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "52",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "52",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "42",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "31",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "31",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "45",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "41",
+       "naics2": "31",
+       "seniority": 1
+      }
+     ]
+    }
+   },
+   {
+    "id": "c12",
+    "h": 12,
+    "scores": [
+     4,
+     4,
+     3,
+     1,
+     1,
+     3
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c12",
+     "degree": "doctor",
+     "skills": [
+      "community outreach",
+      "data analysis",
+      "editing",
+      "event planning",
+      "higher education"
+     ],
+     "salary": 112000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "92",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "92",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "92",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "92",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "25",
+       "naics2": "61",
+       "seniority": 1
+      }
+     ]
+    }
+   },
+   {
+    "id": "c13",
+    "h": 13,
+    "scores": [
+     5,
+     6,
+     5,
+     1,
+     1,
+     4
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c13",
+     "degree": "bachelor",
+     "skills": [
+      "access",
+      "adaptability",
+      "advertising",
+      "blogging",
+      "brand development"
+     ],
+     "salary": 143000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "48",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "33",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": "social media marketing",
+       "role_family": null,
+       "naics2": "92",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "13",
+       "naics2": "51",
+       "seniority": 5
+      }
+     ]
+    }
+   },
+   {
+    "id": "c14",
+    "h": 14,
+    "scores": [
+     3,
+     4,
+     3,
+     2,
+     2,
+     3
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c14",
+     "degree": "bachelor",
+     "skills": [
+      "adobe creative suite",
+      "advertising",
+      "apis",
+      "art direction",
+      "basic html"
+     ],
+     "salary": 137000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "52",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "52",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "52",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "13",
+       "naics2": "51",
+       "seniority": 5
+      }
+     ]
+    }
+   },
+   {
+    "id": "c15",
+    "h": 15,
+    "scores": [
+     3,
+     4,
+     3,
+     2,
+     2,
+     3
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c15",
+     "degree": "master",
+     "skills": [
+      "adobe audition",
+      "breaking news",
+      "broadcast",
+      "broadcast journalism",
+      "customer service"
+     ],
+     "salary": 96000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "45",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "51",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "51",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "51",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "27",
+       "naics2": null,
+       "seniority": 5
+      }
+     ]
+    }
+   },
+   {
+    "id": "c16",
+    "h": 16,
+    "scores": [
+     3,
+     3,
+     3,
+     2,
+     3,
+     4
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c16",
+     "degree": "bachelor",
+     "skills": [
+      "apparel",
+      "coaching",
+      "customer service",
+      "driving results",
+      "fashion"
+     ],
+     "salary": 39500,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "45",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "44",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "45",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "71",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "71",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "53",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "41",
+       "naics2": "53",
+       "seniority": 4
+      }
+     ]
+    }
+   },
+   {
+    "id": "c17",
+    "h": 17,
+    "scores": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c17",
+     "degree": "master",
+     "skills": [
+      "access",
+      "analysis",
+      "analytical skills",
+      "analytics",
+      "business analysis"
+     ],
+     "salary": 156000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "71",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "52",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "15",
+       "naics2": "52",
+       "seniority": 3
+      }
+     ]
+    }
+   },
+   {
+    "id": "c18",
+    "h": 18,
+    "scores": [
+     3,
+     3,
+     3,
+     2,
+     3,
+     3
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c18",
+     "degree": "mba",
+     "skills": [
+      "apparel",
+      "customer service",
+      "fashion",
+      "inventory management",
+      "leadership"
+     ],
+     "salary": 34000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "81",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "43",
+       "naics2": null,
+       "seniority": 1
+      }
+     ]
+    }
+   },
+   {
+    "id": "c19",
+    "h": 19,
+    "scores": [
+     3,
+     3,
+     2,
+     2,
+     2,
+     3
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c19",
+     "degree": "master",
+     "skills": [
+      "child development",
+      "clinical research",
+      "coaching",
+      "community outreach",
+      "customer service"
+     ],
+     "salary": 76000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "62",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "62",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "29",
+       "naics2": "92",
+       "seniority": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "c20",
+    "h": 20,
+    "scores": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c20",
+     "degree": "bachelor",
+     "skills": [
+      "active directory",
+      "customer service",
+      "it service management",
+      "leadership",
+      "linux"
+     ],
+     "salary": 124000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "72",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "11",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "11",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "13",
+       "naics2": "11",
+       "seniority": 4
+      }
+     ]
+    }
+   },
+   {
+    "id": "c21",
+    "h": 21,
+    "scores": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c21",
+     "degree": "bachelor",
+     "skills": [
+      "accounting",
+      "banking",
+      "c",
+      "c#",
+      "c++"
+     ],
+     "salary": 131000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "52",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "56",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "48",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "11",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "15",
+       "naics2": null,
+       "seniority": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "c22",
+    "h": 22,
+    "scores": [
+     3,
+     2,
+     2,
+     2,
+     3,
+     2
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c22",
+     "degree": "bachelor",
+     "skills": [
+      "accounts payable",
+      "administration",
+      "community outreach",
+      "customer service",
+      "data entry"
+     ],
+     "salary": 61000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "11",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "56",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "56",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "56",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "49",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "39",
+       "naics2": null,
+       "seniority": 1
+      }
+     ]
+    }
+   },
+   {
+    "id": "c23",
+    "h": 23,
+    "scores": [
+     5,
+     6,
+     5,
+     1,
+     1,
+     4
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c23",
+     "degree": "master",
+     "skills": [
+      "advertising",
+      "cascading style sheets (css)",
+      "community development",
+      "community outreach",
+      "crisis communications"
+     ],
+     "salary": 199000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "92",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "51",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "56",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "56",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "56",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "56",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "51",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "51",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "27",
+       "naics2": "51",
+       "seniority": 6
+      }
+     ]
+    }
+   },
+   {
+    "id": "c24",
+    "h": 24,
+    "scores": [
+     2,
+     3,
+     2,
+     1,
+     1,
+     2
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c24",
+     "degree": "doctor",
+     "skills": [
+      "community outreach",
+      "curriculum design",
+      "curriculum development",
+      "data analysis",
+      "editing"
+     ],
+     "salary": 191000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "25",
+       "naics2": "61",
+       "seniority": 5
+      }
+     ]
+    }
+   },
+   {
+    "id": "c25",
+    "h": 25,
+    "scores": [
+     3,
+     3,
+     3,
+     2,
+     3,
+     3
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c25",
+     "degree": "bachelor",
+     "skills": [
+      "apparel",
+      "customer service",
+      "fashion",
+      "inventory control",
+      "inventory management"
+     ],
+     "salary": 26000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "31",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "31",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "11",
+       "naics2": "51",
+       "seniority": 1
+      }
+     ]
+    }
+   },
+   {
+    "id": "c26",
+    "h": 26,
+    "scores": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c26",
+     "degree": null,
+     "skills": [
+      "account management",
+      "business development",
+      "command",
+      "continuous improvement",
+      "cross-functional team leadership"
+     ],
+     "salary": 104000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "92",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "52",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "33",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "15",
+       "naics2": "32",
+       "seniority": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "c27",
+    "h": 27,
+    "scores": [
+     2,
+     2,
+     2,
+     1,
+     1,
+     2
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c27",
+     "degree": "bachelor",
+     "skills": [
+      "applicant tracking systems",
+      "contract recruitment",
+      "customer relationship management (crm)",
+      "customer service",
+      "employee relations"
+     ],
+     "salary": 113000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "51",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "11",
+       "naics2": null,
+       "seniority": 5
+      }
+     ]
+    }
+   },
+   {
+    "id": "c28",
+    "h": 28,
+    "scores": [
+     2,
+     2,
+     2,
+     1,
+     1,
+     2
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c28",
+     "degree": "mba",
+     "skills": [
+      "21 cfr part 11",
+      "agile & waterfall methodologies",
+      "agile methodologies",
+      "analysis",
+      "business process improvement"
+     ],
+     "salary": 142000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "51",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "31",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "15",
+       "naics2": "54",
+       "seniority": 5
+      }
+     ]
+    }
+   },
+   {
+    "id": "c29",
+    "h": 29,
+    "scores": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c29",
+     "degree": "doctor",
+     "skills": [
+      "agile methodologies",
+      "agile project management",
+      "analysis",
+      "business analysis",
+      "business intelligence"
+     ],
+     "salary": 129000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "51",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "48",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "52",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "52",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "52",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "52",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "52",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "51",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "32",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "45",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "45",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "45",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "33",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "33",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "15",
+       "naics2": "54",
+       "seniority": 6
+      }
+     ]
+    }
+   },
+   {
+    "id": "c30",
+    "h": 30,
+    "scores": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c30",
+     "degree": "bachelor",
+     "skills": [
+      "active directory",
+      "cisco technologies",
+      "customer service",
+      "disaster recovery",
+      "information technology infrastructure library"
+     ],
+     "salary": 98000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "44",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "15",
+       "naics2": null,
+       "seniority": 3
+      }
+     ]
+    }
+   },
+   {
+    "id": "c31",
+    "h": 31,
+    "scores": [
+     2,
+     2,
+     1,
+     1,
+     1,
+     3
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c31",
+     "degree": "bachelor",
+     "skills": [
+      "applicant tracking systems",
+      "benefits negotiation",
+      "contract recruitment",
+      "customer service",
+      "executive search"
+     ],
+     "salary": 161000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "52",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "56",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "56",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "56",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "48",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "48",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "51",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "51",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "27",
+       "naics2": "51",
+       "seniority": 5
+      }
+     ]
+    }
+   },
+   {
+    "id": "c32",
+    "h": 32,
+    "scores": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c32",
+     "degree": null,
+     "skills": [
+      "active directory",
+      "cisco certified network associate",
+      "cisco technologies",
+      "data center",
+      "domain name system (dns)"
+     ],
+     "salary": 94000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "15",
+       "naics2": "51",
+       "seniority": 4
+      }
+     ]
+    }
+   },
+   {
+    "id": "c33",
+    "h": 33,
+    "scores": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c33",
+     "degree": "high school",
+     "skills": [
+      "active directory",
+      "as400 system",
+      "cabling",
+      "cisco technologies",
+      "computer hardware"
+     ],
+     "salary": 84000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "33",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "33",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "33",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "32",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "51",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "33",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "11",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "51",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "32",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "15",
+       "naics2": "31",
+       "seniority": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "c34",
+    "h": 34,
+    "scores": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c34",
+     "degree": "bachelor",
+     "skills": [
+      "applicant tracking systems",
+      "business development",
+      "business networking"
+     ],
+     "salary": 57000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "33",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "27",
+       "naics2": "54",
+       "seniority": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "c35",
+    "h": 35,
+    "scores": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c35",
+     "degree": "mba",
+     "skills": [
+      "accounting",
+      "accounts payable",
+      "auditing",
+      "corporate tax",
+      "customer service"
+     ],
+     "salary": 102000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "52",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "13",
+       "naics2": "48",
+       "seniority": 1
+      }
+     ]
+    }
+   },
+   {
+    "id": "c36",
+    "h": 36,
+    "scores": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c36",
+     "degree": "associate",
+     "skills": [
+      "appeals",
+      "arbitration",
+      "civil litigation",
+      "commercial litigation",
+      "corporate law"
+     ],
+     "salary": 47000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "45",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "11",
+       "naics2": "54",
+       "seniority": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "c37",
+    "h": 37,
+    "scores": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c37",
+     "degree": "doctor",
+     "skills": [
+      "analytics",
+      "business intelligence",
+      "c",
+      "c++",
+      "data analysis"
+     ],
+     "salary": 248000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "61",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "52",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "25",
+       "naics2": "33",
+       "seniority": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "c38",
+    "h": 38,
+    "scores": [
+     3,
+     3,
+     2,
+     2,
+     2,
+     3
+    ],
+    "rationale": null,
+    "view": {
+     "id": "c38",
+     "degree": "bachelor",
+     "skills": [
+      "customer satisfaction",
+      "customer service",
+      "event planning",
+      "financial analysis",
+      "financial modeling"
+     ],
+     "salary": 83000,
+     "history": [
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "11",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "92",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "72",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "72",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "81",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": null,
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "48",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "33",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": null,
+       "naics2": "54",
+       "seniority": null
+      },
+      {
+       "company": null,
+       "role": null,
+       "role_family": "11",
+       "naics2": "52",
+       "seniority": 2
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "seeker": {
+  "call": "S|947|B",
+  "industry": "71",
+  "gt": "social-media-marketing",
+  "agent": {
+   "id": "B",
+   "degree": "bachelor",
+   "skills": [
+    "advertising",
+    "customer service",
+    "digital marketing",
+    "event planning",
+    "facebook"
+   ],
+   "salary": 59000,
+   "history": [
+    {
+     "company": null,
+     "role": "social media marketing",
+     "role_family": null,
+     "naics2": null,
+     "seniority": null
+    },
+    {
+     "company": null,
+     "role": null,
+     "role_family": null,
+     "naics2": "92",
+     "seniority": null
+    },
+    {
+     "company": null,
+     "role": null,
+     "role_family": null,
+     "naics2": "44",
+     "seniority": null
+    },
+    {
+     "company": null,
+     "role": null,
+     "role_family": null,
+     "naics2": "45",
+     "seniority": null
+    },
+    {
+     "company": null,
+     "role": null,
+     "role_family": null,
+     "naics2": "31",
+     "seniority": null
+    },
+    {
+     "company": null,
+     "role": null,
+     "role_family": null,
+     "naics2": "32",
+     "seniority": null
+    },
+    {
+     "company": null,
+     "role": null,
+     "role_family": "27",
+     "naics2": "71",
+     "seniority": 1
+    }
+   ]
+  },
+  "counterparts": [
+   {
+    "id": "marketing-representative",
+    "h": 1,
+    "scores": [
+     4,
+     5,
+     6,
+     7,
+     5,
+     6
+    ],
+    "rationale": null,
+    "view": {
+     "id": "marketing-representative",
+     "company": "org-2",
+     "role": "marketing representative",
+     "role_family": "11",
+     "naics2": "42",
+     "seniority": 2,
+     "company_scale": "Medium(200-1k)",
+     "salary_low": 57600,
+     "salary_high": 86400,
+     "work_intensity": "high",
+     "core_skill_requirements": [
+      "Field Marketing & Event Promotions",
+      "Direct Sales & Customer Acquisition",
+      "CRM & Lead Tracking (e.g., Salesforce, HubSpot)",
+      "Brand Advocacy & Storytelling",
+      "Public Speaking & Customer Relationship Building"
+     ]
+    },
+    "display": {
+     "label": "Marketing representative"
+    }
+   },
+   {
+    "id": "services-sales",
+    "h": 2,
+    "scores": [
+     5,
+     7,
+     7,
+     6,
+     2,
+     5
+    ],
+    "rationale": null,
+    "view": {
+     "id": "services-sales",
+     "company": "org-3",
+     "role": "services sales",
+     "role_family": "41",
+     "naics2": "54",
+     "seniority": 3,
+     "company_scale": "Large(1k-10k)",
+     "salary_low": 62700,
+     "salary_high": 130300,
+     "work_intensity": "moderate",
+     "core_skill_requirements": [
+      "B2B Consultative Sales",
+      "RFP & Proposal Management",
+      "Account Pipeline Forecasting",
+      "Contract Negotiation",
+      "Technical Services Solutioning",
+      "CRM Platform Management"
+     ]
+    },
+    "display": {
+     "label": "Services sales"
+    }
+   },
+   {
+    "id": "teaching",
+    "h": 3,
+    "scores": [
+     3,
+     4,
+     7,
+     7,
+     5,
+     6
+    ],
+    "rationale": null,
+    "view": {
+     "id": "teaching",
+     "company": "org-4",
+     "role": "teaching",
+     "role_family": "25",
+     "naics2": "61",
+     "seniority": 1,
+     "company_scale": "Small(50-200)",
+     "salary_low": 56800,
+     "salary_high": 85100,
+     "work_intensity": "moderate",
+     "core_skill_requirements": [
+      "Engineering Design Methodology",
+      "Hands-on Prototyping",
+      "Technical Communication",
+      "Student Mentorship",
+      "Collaborative Facilitation",
+      "Project Management"
+     ]
+    },
+    "display": {
+     "label": "Teaching"
+    }
+   },
+   {
+    "id": "coordinator",
+    "h": 4,
+    "scores": [
+     2,
+     3,
+     6,
+     8,
+     5,
+     5
+    ],
+    "rationale": null,
+    "view": {
+     "id": "coordinator",
+     "company": "org-5",
+     "role": "coordinator",
+     "role_family": "21",
+     "naics2": "61",
+     "seniority": 3,
+     "company_scale": "Large(1k-10k)",
+     "salary_low": 23400,
+     "salary_high": 48500,
+     "work_intensity": "moderate",
+     "core_skill_requirements": [
+      "Program Coordination",
+      "Student Information Systems (SIS)",
+      "Event Planning & Management",
+      "Administrative Data Analysis",
+      "Cross-Functional Collaboration",
+      "Stakeholder Communication"
+     ]
+    },
+    "display": {
+     "label": "Coordinator"
+    }
+   },
+   {
+    "id": "retail-sales",
+    "h": 5,
+    "scores": [
+     3,
+     5,
+     6,
+     6,
+     5,
+     5
+    ],
+    "rationale": null,
+    "view": {
+     "id": "retail-sales",
+     "company": "org-6",
+     "role": "retail sales",
+     "role_family": "41",
+     "naics2": "31",
+     "seniority": 1,
+     "company_scale": "Medium(200-1k)",
+     "salary_low": 46000,
+     "salary_high": 69000,
+     "work_intensity": "moderate",
+     "core_skill_requirements": [
+      "Luxury Clienteling",
+      "Visual Merchandising",
+      "Styling & Product Knowledge",
+      "Point of Sale (POS) Systems",
+      "Active Listening & Verbal Communication",
+      "Inventory Management"
+     ]
+    }
+   },
+   {
+    "id": "social-media-marketing",
+    "h": 6,
+    "scores": [
+     4,
+     2,
+     5,
+     8,
+     5,
+     7
+    ],
+    "rationale": null,
+    "view": {
+     "id": "social-media-marketing",
+     "company": "org-1",
+     "role": "social media marketing",
+     "role_family": "13",
+     "naics2": "11",
+     "seniority": 1,
+     "company_scale": "Small(50-200)",
+     "salary_low": 33600,
+     "salary_high": 50300,
+     "work_intensity": "moderate",
+     "core_skill_requirements": [
+      "Social Media Management",
+      "Content Copywriting",
+      "Canva & Graphic Design",
+      "Basic Video Editing",
+      "Social Analytics",
+      "Community Management"
+     ]
+    },
+    "display": {
+     "label": "Social media marketing (realized)"
+    }
+   },
+   {
+    "id": "staffing-consultant",
+    "h": 7,
+    "scores": [
+     3,
+     3,
+     6,
+     5,
+     2,
+     4
+    ],
+    "rationale": null,
+    "view": {
+     "id": "staffing-consultant",
+     "company": "org-7",
+     "role": "staffing consultant",
+     "role_family": "27",
+     "naics2": "54",
+     "seniority": 3,
+     "company_scale": "Small(50-200)",
+     "salary_low": 40000,
+     "salary_high": 82000,
+     "work_intensity": "moderate",
+     "core_skill_requirements": [
+      "Full-Cycle Recruiting",
+      "Healthcare Staffing",
+      "Candidate Sourcing",
+      "Applicant Tracking Systems (ATS)",
+      "Regulatory Compliance",
+      "Franchisee Relationship Management",
+      "Behavioral Interviewing"
+     ]
+    }
+   },
+   {
+    "id": "operations",
+    "h": 8,
+    "scores": [
+     3,
+     5,
+     6,
+     6,
+     5,
+     4
+    ],
+    "rationale": null,
+    "view": {
+     "id": "operations",
+     "company": "org-8",
+     "role": "operations",
+     "role_family": "53",
+     "naics2": "11",
+     "seniority": 3,
+     "company_scale": "Small(50-200)",
+     "salary_low": 55000,
+     "salary_high": 113000,
+     "work_intensity": "moderate",
+     "core_skill_requirements": [
+      "Agricultural Operations Management",
+      "Supply Chain & Logistics Coordination",
+      "Land Stewardship & Compliance",
+      "Inventory & Asset Management",
+      "Operational Data Analysis",
+      "Vendor & Contract Management"
+     ]
+    }
+   },
+   {
+    "id": "bookkeeper",
+    "h": 9,
+    "scores": [
+     2,
+     6,
+     5,
+     3,
+     2,
+     2
+    ],
+    "rationale": null,
+    "view": {
+     "id": "bookkeeper",
+     "company": "org-9",
+     "role": "bookkeeper",
+     "role_family": "43",
+     "naics2": "11",
+     "seniority": 2,
+     "company_scale": "Large(1k-10k)",
+     "salary_low": 68000,
+     "salary_high": 103000,
+     "work_intensity": "high",
+     "core_skill_requirements": [
+      "General Ledger Accounting",
+      "Accounts Payable & Receivable (AP/AR)",
+      "Bank & Account Reconciliation",
+      "ERP Software (e.g., NetSuite, SAP)",
+      "Microsoft Excel (Intermediate/Advanced)",
+      "Inventory Accounting Basics"
+     ]
+    }
+   },
+   {
+    "id": "security",
+    "h": 10,
+    "scores": [
+     3,
+     6,
+     6,
+     5,
+     2,
+     4
+    ],
+    "rationale": null,
+    "view": {
+     "id": "security",
+     "company": "org-10",
+     "role": "security",
+     "role_family": "11",
+     "naics2": "11",
+     "seniority": 3,
+     "company_scale": "Large(1k-10k)",
+     "salary_low": 55300,
+     "salary_high": 115000,
+     "work_intensity": "high",
+     "core_skill_requirements": [
+      "Physical Security Operations",
+      "CCTV & Video Surveillance Management",
+      "Access Control Systems (ACS)",
+      "Regulatory Compliance Auditing",
+      "Incident Investigation & Reporting",
+      "Loss Prevention & Asset Protection",
+      "Crisis Management & Emergency Response"
+     ]
+    }
+   },
+   {
+    "id": "it-technician",
+    "h": 11,
+    "scores": [
+     3,
+     5,
+     6,
+     5,
+     2,
+     4
+    ],
+    "rationale": null,
+    "view": {
+     "id": "it-technician",
+     "company": "org-11",
+     "role": "it technician",
+     "role_family": "15",
+     "naics2": "11",
+     "seniority": 3,
+     "company_scale": "Medium(200-1k)",
+     "salary_low": 46000,
+     "salary_high": 95000,
+     "work_intensity": "high",
+     "core_skill_requirements": [
+      "Network Administration (TCP/IP, VLANs)",
+      "Hardware Troubleshooting",
+      "Seed-to-Sale Software (METRC)",
+      "Windows/Office 365 Administration",
+      "IoT Device Management",
+      "Active Directory",
+      "Help Desk Ticketing Systems"
+     ]
+    }
+   },
+   {
+    "id": "distributor",
+    "h": 12,
+    "scores": [
+     2,
+     4,
+     7,
+     4,
+     2,
+     3
+    ],
+    "rationale": null,
+    "view": {
+     "id": "distributor",
+     "company": "org-12",
+     "role": "distributor",
+     "role_family": "41",
+     "naics2": "33",
+     "seniority": 3,
+     "company_scale": "Medium(200-1k)",
+     "salary_low": 42000,
+     "salary_high": 88000,
+     "work_intensity": "high",
+     "core_skill_requirements": [
+      "Channel Partner Management",
+      "Medical Device Distribution",
+      "FDA & cGTP Regulatory Compliance",
+      "Cold-Chain Logistics",
+      "ERP & CRM Systems",
+      "Contract Administration"
+     ]
+    }
+   },
+   {
+    "id": "information-security-engineer",
+    "h": 13,
+    "scores": [
+     3,
+     7,
+     9,
+     4,
+     2,
+     3
+    ],
+    "rationale": null,
+    "view": {
+     "id": "information-security-engineer",
+     "company": "org-13",
+     "role": "information security engineer",
+     "role_family": "15",
+     "naics2": "11",
+     "seniority": 3,
+     "company_scale": "Large(1k-10k)",
+     "salary_low": 73000,
+     "salary_high": 151000,
+     "work_intensity": "high",
+     "core_skill_requirements": [
+      "Network Security & Firewalls",
+      "SIEM & Threat Detection",
+      "Endpoint Detection & Response (EDR)",
+      "Vulnerability Assessment & Management",
+      "Identity & Access Management (IAM)",
+      "Cloud Security (Azure/AWS)"
+     ]
+    }
+   },
+   {
+    "id": "maintenance",
+    "h": 14,
+    "scores": [
+     2,
+     6,
+     7,
+     4,
+     2,
+     2
+    ],
+    "rationale": null,
+    "view": {
+     "id": "maintenance",
+     "company": "org-14",
+     "role": "maintenance",
+     "role_family": "51",
+     "naics2": "31",
+     "seniority": 3,
+     "company_scale": "Enterprise(>10k)",
+     "salary_low": 58000,
+     "salary_high": 121000,
+     "work_intensity": "high",
+     "core_skill_requirements": [
+      "PLC Diagnostics (Allen-Bradley)",
+      "High-Speed Bottling Packaging Equipment",
+      "Industrial Electrical Systems (up to 480V)",
+      "Pneumatics & Hydraulics Maintenance",
+      "CMMS Work Order Execution",
+      "Predictive Maintenance (Vibration/Thermography)"
+     ]
+    }
+   },
+   {
+    "id": "technical-product",
+    "h": 15,
+    "scores": [
+     3,
+     8,
+     8,
+     4,
+     2,
+     1
+    ],
+    "rationale": null,
+    "view": {
+     "id": "technical-product",
+     "company": "org-15",
+     "role": "technical product",
+     "role_family": "15",
+     "naics2": "33",
+     "seniority": 4,
+     "company_scale": "Large(1k-10k)",
+     "salary_low": 102000,
+     "salary_high": 211000,
+     "work_intensity": "high",
+     "core_skill_requirements": [
+      "Medical Device Product Management (FDA Class II/III)",
+      "Hardware-Software Systems Integration",
+      "Agile/Scrum Backlog Prioritization",
+      "Risk Management & FMEA (ISO 14971)",
+      "Cross-Functional Engineering Leadership",
+      "User-Centred Design & Human Factors Engineering"
+     ]
+    }
+   },
+   {
+    "id": "data-scientist",
+    "h": 16,
+    "scores": [
+     1,
+     8,
+     9,
+     2,
+     2,
+     0
+    ],
+    "rationale": null,
+    "view": {
+     "id": "data-scientist",
+     "company": "org-16",
+     "role": "data scientist",
+     "role_family": "15",
+     "naics2": "11",
+     "seniority": 5,
+     "company_scale": "Medium(200-1k)",
+     "salary_low": 86000,
+     "salary_high": 257000,
+     "work_intensity": "high",
+     "core_skill_requirements": [
+      "Machine Learning & Predictive Modeling (Python, PyTorch, TensorFlow)",
+      "Computer Vision & IoT Sensor Data Analytics",
+      "MLOps & Scalable Deployment (AWS, Docker, Kubernetes)",
+      "Advanced Statistical Analysis & Experimental Design",
+      "Data Architecture, SQL, and Big Data Technologies"
+     ]
+    }
+   },
+   {
+    "id": "marketing-communications",
+    "h": 17,
+    "scores": [
+     1,
+     8,
+     9,
+     3,
+     2,
+     0
+    ],
+    "rationale": null,
+    "view": {
+     "id": "marketing-communications",
+     "company": "org-17",
+     "role": "marketing communications",
+     "role_family": "13",
+     "naics2": "51",
+     "seniority": 6,
+     "company_scale": "Large(1k-10k)",
+     "salary_low": 79000,
+     "salary_high": 236000,
+     "work_intensity": "moderate",
+     "core_skill_requirements": [
+      "Executive Communications Strategy",
+      "Public Relations & Media Management",
+      "Analyst Relations (AR)",
+      "Crisis Communications",
+      "Brand Messaging & Storytelling",
+      "B2B SaaS Market Positioning"
+     ]
+    }
+   },
+   {
+    "id": "medical-affairs",
+    "h": 18,
+    "scores": [
+     2,
+     9,
+     8,
+     3,
+     2,
+     1
+    ],
+    "rationale": null,
+    "view": {
+     "id": "medical-affairs",
+     "company": "org-18",
+     "role": "medical affairs",
+     "role_family": "11",
+     "naics2": "32",
+     "seniority": 3,
+     "company_scale": "Small(50-200)",
+     "salary_low": 105000,
+     "salary_high": 219000,
+     "work_intensity": "high",
+     "core_skill_requirements": [
+      "KOL Relationship Management",
+      "Scientific Communication",
+      "Clinical Data Interpretation",
+      "Immunology Expertise",
+      "Medical Writing",
+      "Regulatory Compliance (FDA/EMA)",
+      "Advisory Board Facilitation"
+     ]
+    }
+   },
+   {
+    "id": "technical-service",
+    "h": 19,
+    "scores": [
+     2,
+     5,
+     7,
+     4,
+     2,
+     1
+    ],
+    "rationale": null,
+    "view": {
+     "id": "technical-service",
+     "company": "org-19",
+     "role": "technical service",
+     "role_family": "47",
+     "naics2": "32",
+     "seniority": 5,
+     "company_scale": "Large(1k-10k)",
+     "salary_low": 37000,
+     "salary_high": 110000,
+     "work_intensity": "moderate",
+     "core_skill_requirements": [
+      "Specialty Chemical Application",
+      "Industrial Water Treatment Systems",
+      "Technical Service Team Leadership",
+      "EHS & Chemical Safety Compliance",
+      "Fluid Management & Equipment Optimization",
+      "Root Cause Analysis & Field Troubleshooting"
+     ]
+    }
+   },
+   {
+    "id": "front-receptionist",
+    "h": 20,
+    "scores": [
+     1,
+     1,
+     5,
+     4,
+     2,
+     5
+    ],
+    "rationale": null,
+    "view": {
+     "id": "front-receptionist",
+     "company": "org-20",
+     "role": "front receptionist",
+     "role_family": "43",
+     "naics2": "11",
+     "seniority": 3,
+     "company_scale": "Large(1k-10k)",
+     "salary_low": 21000,
+     "salary_high": 44000,
+     "work_intensity": "high",
+     "core_skill_requirements": [
+      "Multi-line Switchboard Operation",
+      "Visitor Management Systems",
+      "Microsoft Office Suite (Outlook, Word, Excel)",
+      "Bilingual Communication (English/Spanish)",
+      "Administrative Data Entry",
+      "Customer Service Excellence"
+     ]
+    }
+   }
+  ]
+ },
+ "reference": {
+  "employer": {
+   "A": {
+    "features": {
+     "seniority": 1,
+     "degree": "master",
+     "n_jobs": 15,
+     "skills": [
+      "community outreach",
+      "customer service",
+      "editing",
+      "event planning",
+      "fundraising"
+     ],
+     "current_salary": 28000,
+     "role_family": "13",
+     "past_naics2": [
+      "11",
+      "61",
+      "62"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.10526315789473684,
+     "j2j": 0.0,
+     "role_ever": 1.0
+    },
+    "u": 2.932312198577438,
+    "rank": 4,
+    "u_cross_industry": 7.650519481235234,
+    "rank_cross_industry": 3
+   },
+   "B": {
+    "features": {
+     "seniority": 1,
+     "degree": "bachelor",
+     "n_jobs": 7,
+     "skills": [
+      "advertising",
+      "customer service",
+      "digital marketing",
+      "event planning",
+      "facebook"
+     ],
+     "current_salary": 59000,
+     "role_family": "27",
+     "past_naics2": [
+      "31",
+      "32",
+      "44",
+      "45",
+      "71",
+      "92"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.001295720372681249,
+     "role_ever": 1.0
+    },
+    "u": 4.260048731505459,
+    "rank": 1,
+    "u_cross_industry": 8.634791415416817,
+    "rank_cross_industry": 1
+   },
+   "C": {
+    "features": {
+     "seniority": 4,
+     "degree": "bachelor",
+     "n_jobs": 10,
+     "skills": [
+      "cashiering",
+      "customer service",
+      "data analysis",
+      "leadership",
+      "management"
+     ],
+     "current_salary": 150000,
+     "role_family": "27",
+     "past_naics2": [
+      "11",
+      "61"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.05263157894736842,
+     "j2j": 0.0,
+     "role_ever": 0.0
+    },
+    "u": 1.0206639324853182,
+    "rank": 10,
+    "u_cross_industry": 5.790935364876414,
+    "rank_cross_industry": 7
+   },
+   "D": {
+    "features": {
+     "seniority": 5,
+     "degree": "bachelor",
+     "n_jobs": 13,
+     "skills": [
+      "advertising",
+      "blogger",
+      "blogging",
+      "customer service",
+      "digital marketing"
+     ],
+     "current_salary": 177000,
+     "role_family": "27",
+     "past_naics2": [
+      "11",
+      "42",
+      "51",
+      "54",
+      "61",
+      "72"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.0005360570640619091,
+     "role_ever": 1.0
+    },
+    "u": 1.673053117242326,
+    "rank": 7,
+    "u_cross_industry": 6.226051797033582,
+    "rank_cross_industry": 6
+   },
+   "c05": {
+    "features": {
+     "seniority": 5,
+     "degree": "bachelor",
+     "n_jobs": 8,
+     "skills": [
+      "blogging",
+      "community outreach",
+      "editing",
+      "event management",
+      "event planning"
+     ],
+     "current_salary": 73000,
+     "role_family": "27",
+     "past_naics2": [
+      "11",
+      "71",
+      "81"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.17647058823529413,
+     "j2j": 0.001295720372681249,
+     "role_ever": 1.0
+    },
+    "u": 2.9550949271858578,
+    "rank": 3,
+    "u_cross_industry": 6.55473106545465,
+    "rank_cross_industry": 5
+   },
+   "E": {
+    "features": {
+     "seniority": 3,
+     "degree": "master",
+     "n_jobs": 10,
+     "skills": [
+      "advertising",
+      "blogging",
+      "brand development",
+      "brand management",
+      "business development"
+     ],
+     "current_salary": 36000,
+     "role_family": "13",
+     "past_naics2": [
+      "48",
+      "51",
+      "62",
+      "81"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.05555555555555555,
+     "j2j": 0.0013916574609502768,
+     "role_ever": 1.0
+    },
+    "u": 3.3886377909164143,
+    "rank": 2,
+    "u_cross_industry": 7.703266786434022,
+    "rank_cross_industry": 2
+   },
+   "c07": {
+    "features": {
+     "seniority": 4,
+     "degree": "bachelor",
+     "n_jobs": 10,
+     "skills": [
+      "account management",
+      "advertising",
+      "business development",
+      "customer service",
+      "facebook"
+     ],
+     "current_salary": 83000,
+     "role_family": "41",
+     "past_naics2": [
+      "31",
+      "32",
+      "42"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.05,
+     "j2j": 0.003439350516557193,
+     "role_ever": 0.0
+    },
+    "u": 1.3996488728520655,
+    "rank": 9,
+    "u_cross_industry": 5.076442115048149,
+    "rank_cross_industry": 10
+   },
+   "c08": {
+    "features": {
+     "seniority": 3,
+     "degree": "master",
+     "n_jobs": 12,
+     "skills": [
+      "customer service",
+      "data analysis",
+      "earth science",
+      "geology",
+      "petrel"
+     ],
+     "current_salary": 131000,
+     "role_family": "17",
+     "past_naics2": [
+      "11",
+      "21",
+      "61"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.395694734117862,
+     "role_ever": 0.0
+    },
+    "u": -0.6437653902178122,
+    "rank": 32,
+    "u_cross_industry": 2.6077216999811528,
+    "rank_cross_industry": 34
+   },
+   "c09": {
+    "features": {
+     "seniority": 4,
+     "degree": "associate",
+     "n_jobs": 3,
+     "skills": [
+      "accounting",
+      "administrative assistants",
+      "bookkeeping",
+      "budgets",
+      "customer service"
+     ],
+     "current_salary": 82000,
+     "role_family": "43",
+     "past_naics2": [
+      "11",
+      "52"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.0005808430796833145,
+     "role_ever": 0.0
+    },
+    "u": -0.012812156636589966,
+    "rank": 18,
+    "u_cross_industry": 5.002873032247966,
+    "rank_cross_industry": 11
+   },
+   "c10": {
+    "features": {
+     "seniority": 1,
+     "degree": "associate",
+     "n_jobs": 4,
+     "skills": [
+      "account management",
+      "cold calling",
+      "customer retention",
+      "customer satisfaction",
+      "customer service"
+     ],
+     "current_salary": 61000,
+     "role_family": "41",
+     "past_naics2": [
+      "42",
+      "56"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.05,
+     "j2j": 0.003439350516557193,
+     "role_ever": 0.0
+    },
+    "u": 2.2345175517226936,
+    "rank": 5,
+    "u_cross_industry": 6.999825760533343,
+    "rank_cross_industry": 4
+   },
+   "c11": {
+    "features": {
+     "seniority": 1,
+     "degree": "associate",
+     "n_jobs": 8,
+     "skills": [
+      "apparel",
+      "cashiering",
+      "compliance",
+      "customer experience",
+      "customer service"
+     ],
+     "current_salary": 62000,
+     "role_family": "41",
+     "past_naics2": [
+      "31",
+      "42",
+      "45",
+      "52"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.004967659061714922,
+     "role_ever": 0.0
+    },
+    "u": 0.5147427078925232,
+    "rank": 15,
+    "u_cross_industry": 4.256269390871081,
+    "rank_cross_industry": 15
+   },
+   "c12": {
+    "features": {
+     "seniority": 1,
+     "degree": "doctor",
+     "n_jobs": 10,
+     "skills": [
+      "community outreach",
+      "data analysis",
+      "editing",
+      "event planning",
+      "higher education"
+     ],
+     "current_salary": 112000,
+     "role_family": "25",
+     "past_naics2": [
+      "54",
+      "61",
+      "92"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.1,
+     "j2j": 0.001012198082030055,
+     "role_ever": 0.0
+    },
+    "u": 0.747906821360314,
+    "rank": 12,
+    "u_cross_industry": 3.794198318843752,
+    "rank_cross_industry": 25
+   },
+   "c13": {
+    "features": {
+     "seniority": 5,
+     "degree": "bachelor",
+     "n_jobs": 15,
+     "skills": [
+      "access",
+      "adaptability",
+      "advertising",
+      "blogging",
+      "brand development"
+     ],
+     "current_salary": 143000,
+     "role_family": "13",
+     "past_naics2": [
+      "33",
+      "48",
+      "51",
+      "54",
+      "92"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.0005360570640619091,
+     "role_ever": 1.0
+    },
+    "u": 1.630235702809814,
+    "rank": 8,
+    "u_cross_industry": 4.528646128068582,
+    "rank_cross_industry": 13
+   },
+   "c14": {
+    "features": {
+     "seniority": 5,
+     "degree": "bachelor",
+     "n_jobs": 10,
+     "skills": [
+      "adobe creative suite",
+      "advertising",
+      "apis",
+      "art direction",
+      "basic html"
+     ],
+     "current_salary": 137000,
+     "role_family": "13",
+     "past_naics2": [
+      "51",
+      "52",
+      "54",
+      "61"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.047619047619047616,
+     "j2j": 0.0005360570640619091,
+     "role_ever": 0.0
+    },
+    "u": 0.8063382753207806,
+    "rank": 11,
+    "u_cross_industry": 4.450239146207006,
+    "rank_cross_industry": 14
+   },
+   "c15": {
+    "features": {
+     "seniority": 5,
+     "degree": "master",
+     "n_jobs": 8,
+     "skills": [
+      "adobe audition",
+      "breaking news",
+      "broadcast",
+      "broadcast journalism",
+      "customer service"
+     ],
+     "current_salary": 96000,
+     "role_family": "27",
+     "past_naics2": [
+      "45",
+      "51",
+      "61"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.0,
+     "role_ever": 0.0
+    },
+    "u": 0.649603791194324,
+    "rank": 13,
+    "u_cross_industry": 4.000959664326773,
+    "rank_cross_industry": 21
+   },
+   "c16": {
+    "features": {
+     "seniority": 4,
+     "degree": "bachelor",
+     "n_jobs": 8,
+     "skills": [
+      "apparel",
+      "coaching",
+      "customer service",
+      "driving results",
+      "fashion"
+     ],
+     "current_salary": 39500,
+     "role_family": "41",
+     "past_naics2": [
+      "44",
+      "45",
+      "53",
+      "71"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.0008975634473851706,
+     "role_ever": 0.0
+    },
+    "u": -0.27778090064453154,
+    "rank": 26,
+    "u_cross_industry": 4.066439561969295,
+    "rank_cross_industry": 17
+   },
+   "c17": {
+    "features": {
+     "seniority": 3,
+     "degree": "master",
+     "n_jobs": 4,
+     "skills": [
+      "access",
+      "analysis",
+      "analytical skills",
+      "analytics",
+      "business analysis"
+     ],
+     "current_salary": 156000,
+     "role_family": "15",
+     "past_naics2": [
+      "52",
+      "61",
+      "71"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.05555555555555555,
+     "j2j": 0.0005808430796833145,
+     "role_ever": 0.0
+    },
+    "u": -0.040026167722745226,
+    "rank": 19,
+    "u_cross_industry": 4.0273564395820145,
+    "rank_cross_industry": 20
+   },
+   "c18": {
+    "features": {
+     "seniority": 1,
+     "degree": "mba",
+     "n_jobs": 4,
+     "skills": [
+      "apparel",
+      "customer service",
+      "fashion",
+      "inventory management",
+      "leadership"
+     ],
+     "current_salary": 34000,
+     "role_family": "43",
+     "past_naics2": [
+      "81"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.05263157894736842,
+     "j2j": 0.0,
+     "role_ever": 0.0
+    },
+    "u": 0.2742408099580359,
+    "rank": 16,
+    "u_cross_industry": 4.789418881645603,
+    "rank_cross_industry": 12
+   },
+   "c19": {
+    "features": {
+     "seniority": 2,
+     "degree": "master",
+     "n_jobs": 10,
+     "skills": [
+      "child development",
+      "clinical research",
+      "coaching",
+      "community outreach",
+      "customer service"
+     ],
+     "current_salary": 76000,
+     "role_family": "29",
+     "past_naics2": [
+      "62",
+      "92"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.047619047619047616,
+     "j2j": 0.0007723215073483395,
+     "role_ever": 0.0
+    },
+    "u": -0.06841794183171618,
+    "rank": 20,
+    "u_cross_industry": 3.3515536554059215,
+    "rank_cross_industry": 29
+   },
+   "c20": {
+    "features": {
+     "seniority": 4,
+     "degree": "bachelor",
+     "n_jobs": 6,
+     "skills": [
+      "active directory",
+      "customer service",
+      "it service management",
+      "leadership",
+      "linux"
+     ],
+     "current_salary": 124000,
+     "role_family": "13",
+     "past_naics2": [
+      "11",
+      "72"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.05263157894736842,
+     "j2j": 0.395694734117862,
+     "role_ever": 0.0
+    },
+    "u": -2.078863541091186,
+    "rank": 38,
+    "u_cross_industry": 3.588632346295582,
+    "rank_cross_industry": 26
+   },
+   "c21": {
+    "features": {
+     "seniority": 2,
+     "degree": "bachelor",
+     "n_jobs": 13,
+     "skills": [
+      "accounting",
+      "banking",
+      "c",
+      "c#",
+      "c++"
+     ],
+     "current_salary": 131000,
+     "role_family": "15",
+     "past_naics2": [
+      "11",
+      "48",
+      "52",
+      "56"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.0,
+     "role_ever": 0.0
+    },
+    "u": -0.3398815276720568,
+    "rank": 27,
+    "u_cross_industry": 2.5567534231735864,
+    "rank_cross_industry": 35
+   },
+   "c22": {
+    "features": {
+     "seniority": 1,
+     "degree": "bachelor",
+     "n_jobs": 11,
+     "skills": [
+      "accounts payable",
+      "administration",
+      "community outreach",
+      "customer service",
+      "data entry"
+     ],
+     "current_salary": 61000,
+     "role_family": "39",
+     "past_naics2": [
+      "11",
+      "49",
+      "56"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.047619047619047616,
+     "j2j": 0.0,
+     "role_ever": 0.0
+    },
+    "u": -1.8907328895859907,
+    "rank": 36,
+    "u_cross_industry": 2.4302516962682326,
+    "rank_cross_industry": 36
+   },
+   "c23": {
+    "features": {
+     "seniority": 6,
+     "degree": "master",
+     "n_jobs": 16,
+     "skills": [
+      "advertising",
+      "cascading style sheets (css)",
+      "community development",
+      "community outreach",
+      "crisis communications"
+     ],
+     "current_salary": 199000,
+     "role_family": "27",
+     "past_naics2": [
+      "51",
+      "56",
+      "61",
+      "92"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.045454545454545456,
+     "j2j": 0.0005360570640619091,
+     "role_ever": 0.0
+    },
+    "u": 1.725172225013736,
+    "rank": 6,
+    "u_cross_industry": 4.052323884643772,
+    "rank_cross_industry": 18
+   },
+   "c24": {
+    "features": {
+     "seniority": 5,
+     "degree": "doctor",
+     "n_jobs": 11,
+     "skills": [
+      "community outreach",
+      "curriculum design",
+      "curriculum development",
+      "data analysis",
+      "editing"
+     ],
+     "current_salary": 191000,
+     "role_family": "25",
+     "past_naics2": [
+      "61"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.16666666666666666,
+     "j2j": 0.001012198082030055,
+     "role_ever": 0.0
+    },
+    "u": 0.630868031785075,
+    "rank": 14,
+    "u_cross_industry": 3.369417690681529,
+    "rank_cross_industry": 28
+   },
+   "c25": {
+    "features": {
+     "seniority": 1,
+     "degree": "bachelor",
+     "n_jobs": 3,
+     "skills": [
+      "apparel",
+      "customer service",
+      "fashion",
+      "inventory control",
+      "inventory management"
+     ],
+     "current_salary": 26000,
+     "role_family": "11",
+     "past_naics2": [
+      "31",
+      "51"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.05263157894736842,
+     "j2j": 0.0005360570640619091,
+     "role_ever": 0.0
+    },
+    "u": 0.25122310665788056,
+    "rank": 17,
+    "u_cross_industry": 5.769400364756227,
+    "rank_cross_industry": 8
+   },
+   "c26": {
+    "features": {
+     "seniority": 2,
+     "degree": null,
+     "n_jobs": 4,
+     "skills": [
+      "account management",
+      "business development",
+      "command",
+      "continuous improvement",
+      "cross-functional team leadership"
+     ],
+     "current_salary": 104000,
+     "role_family": "15",
+     "past_naics2": [
+      "32",
+      "33",
+      "52",
+      "92"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.043478260869565216,
+     "j2j": 0.0019158823062757958,
+     "role_ever": 0.0
+    },
+    "u": -0.10880664972349036,
+    "rank": 21,
+    "u_cross_industry": 4.027701250110145,
+    "rank_cross_industry": 19
+   },
+   "c27": {
+    "features": {
+     "seniority": 5,
+     "degree": "bachelor",
+     "n_jobs": 8,
+     "skills": [
+      "applicant tracking systems",
+      "contract recruitment",
+      "customer relationship management (crm)",
+      "customer service",
+      "employee relations"
+     ],
+     "current_salary": 113000,
+     "role_family": "11",
+     "past_naics2": [
+      "51",
+      "54"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.041666666666666664,
+     "j2j": 0.0,
+     "role_ever": 0.0
+    },
+    "u": -0.2630434430633611,
+    "rank": 25,
+    "u_cross_industry": 3.847236280235004,
+    "rank_cross_industry": 23
+   },
+   "c28": {
+    "features": {
+     "seniority": 5,
+     "degree": "mba",
+     "n_jobs": 7,
+     "skills": [
+      "21 cfr part 11",
+      "agile & waterfall methodologies",
+      "agile methodologies",
+      "analysis",
+      "business process improvement"
+     ],
+     "current_salary": 142000,
+     "role_family": "15",
+     "past_naics2": [
+      "31",
+      "51",
+      "54"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.0008218123849050381,
+     "role_ever": 0.0
+    },
+    "u": -0.3971532674452412,
+    "rank": 29,
+    "u_cross_industry": 2.8717250098090763,
+    "rank_cross_industry": 31
+   },
+   "c29": {
+    "features": {
+     "seniority": 6,
+     "degree": "doctor",
+     "n_jobs": 17,
+     "skills": [
+      "agile methodologies",
+      "agile project management",
+      "analysis",
+      "business analysis",
+      "business intelligence"
+     ],
+     "current_salary": 129000,
+     "role_family": "15",
+     "past_naics2": [
+      "32",
+      "33",
+      "45",
+      "48",
+      "51",
+      "52",
+      "54"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.05263157894736842,
+     "j2j": 0.0008218123849050381,
+     "role_ever": 0.0
+    },
+    "u": -0.5923634313508417,
+    "rank": 31,
+    "u_cross_industry": 1.5047230403143859,
+    "rank_cross_industry": 38
+   },
+   "c30": {
+    "features": {
+     "seniority": 3,
+     "degree": "bachelor",
+     "n_jobs": 4,
+     "skills": [
+      "active directory",
+      "cisco technologies",
+      "customer service",
+      "disaster recovery",
+      "information technology infrastructure library"
+     ],
+     "current_salary": 98000,
+     "role_family": "15",
+     "past_naics2": [
+      "44"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.0,
+     "role_ever": 0.0
+    },
+    "u": -0.7594350510795403,
+    "rank": 34,
+    "u_cross_industry": 3.55098415120328,
+    "rank_cross_industry": 27
+   },
+   "c31": {
+    "features": {
+     "seniority": 5,
+     "degree": "bachelor",
+     "n_jobs": 9,
+     "skills": [
+      "applicant tracking systems",
+      "benefits negotiation",
+      "contract recruitment",
+      "customer service",
+      "executive search"
+     ],
+     "current_salary": 161000,
+     "role_family": "27",
+     "past_naics2": [
+      "48",
+      "51",
+      "52",
+      "56"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.0005360570640619091,
+     "role_ever": 0.0
+    },
+    "u": -1.1508852624363217,
+    "rank": 35,
+    "u_cross_industry": 3.107731705375974,
+    "rank_cross_industry": 30
+   },
+   "c32": {
+    "features": {
+     "seniority": 4,
+     "degree": null,
+     "n_jobs": 3,
+     "skills": [
+      "active directory",
+      "cisco certified network associate",
+      "cisco technologies",
+      "data center",
+      "domain name system (dns)"
+     ],
+     "current_salary": 94000,
+     "role_family": "15",
+     "past_naics2": [
+      "51",
+      "61"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.0005360570640619091,
+     "role_ever": 0.0
+    },
+    "u": -0.25531251818900796,
+    "rank": 22,
+    "u_cross_industry": 4.095493362930552,
+    "rank_cross_industry": 16
+   },
+   "c33": {
+    "features": {
+     "seniority": 2,
+     "degree": "high school",
+     "n_jobs": 16,
+     "skills": [
+      "active directory",
+      "as400 system",
+      "cabling",
+      "cisco technologies",
+      "computer hardware"
+     ],
+     "current_salary": 84000,
+     "role_family": "15",
+     "past_naics2": [
+      "11",
+      "31",
+      "32",
+      "33",
+      "51",
+      "54"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.004967659061714922,
+     "role_ever": 0.0
+    },
+    "u": -0.3692030800330479,
+    "rank": 28,
+    "u_cross_industry": 2.792802074694325,
+    "rank_cross_industry": 32
+   },
+   "c34": {
+    "features": {
+     "seniority": 2,
+     "degree": "bachelor",
+     "n_jobs": 6,
+     "skills": [
+      "applicant tracking systems",
+      "business development",
+      "business networking"
+     ],
+     "current_salary": 57000,
+     "role_family": "27",
+     "past_naics2": [
+      "33",
+      "54"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.0008218123849050381,
+     "role_ever": 0.0
+    },
+    "u": -0.25822078402769477,
+    "rank": 23,
+    "u_cross_industry": 3.820590857022059,
+    "rank_cross_industry": 24
+   },
+   "c35": {
+    "features": {
+     "seniority": 1,
+     "degree": "mba",
+     "n_jobs": 2,
+     "skills": [
+      "accounting",
+      "accounts payable",
+      "auditing",
+      "corporate tax",
+      "customer service"
+     ],
+     "current_salary": 102000,
+     "role_family": "13",
+     "past_naics2": [
+      "48",
+      "52"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.0013916574609502768,
+     "role_ever": 0.0
+    },
+    "u": -0.6551575792493586,
+    "rank": 33,
+    "u_cross_industry": 3.992826611896295,
+    "rank_cross_industry": 22
+   },
+   "c36": {
+    "features": {
+     "seniority": 2,
+     "degree": "associate",
+     "n_jobs": 4,
+     "skills": [
+      "appeals",
+      "arbitration",
+      "civil litigation",
+      "commercial litigation",
+      "corporate law"
+     ],
+     "current_salary": 47000,
+     "role_family": "11",
+     "past_naics2": [
+      "45",
+      "54",
+      "61"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.0008218123849050381,
+     "role_ever": 0.0
+    },
+    "u": -0.26059095926787684,
+    "rank": 24,
+    "u_cross_industry": 5.238120473730272,
+    "rank_cross_industry": 9
+   },
+   "c37": {
+    "features": {
+     "seniority": 2,
+     "degree": "doctor",
+     "n_jobs": 7,
+     "skills": [
+      "analytics",
+      "business intelligence",
+      "c",
+      "c++",
+      "data analysis"
+     ],
+     "current_salary": 248000,
+     "role_family": "25",
+     "past_naics2": [
+      "33",
+      "52",
+      "54",
+      "61"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.058823529411764705,
+     "j2j": 0.0009087916197310734,
+     "role_ever": 0.0
+    },
+    "u": -0.5837107776106327,
+    "rank": 30,
+    "u_cross_industry": 2.4258914179168563,
+    "rank_cross_industry": 37
+   },
+   "c38": {
+    "features": {
+     "seniority": 2,
+     "degree": "bachelor",
+     "n_jobs": 12,
+     "skills": [
+      "customer satisfaction",
+      "customer service",
+      "event planning",
+      "financial analysis",
+      "financial modeling"
+     ],
+     "current_salary": 83000,
+     "role_family": "11",
+     "past_naics2": [
+      "11",
+      "33",
+      "48",
+      "52",
+      "54",
+      "72",
+      "81",
+      "92"
+     ]
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.0005808430796833145,
+     "role_ever": 0.0
+    },
+    "u": -2.047923619734462,
+    "rank": 37,
+    "u_cross_industry": 2.6809410256699104,
+    "rank_cross_industry": 33
+   },
+   "social-media-marketing": {
+    "features": {
+     "naics2": "11",
+     "seniority": 1,
+     "role_family": "13",
+     "company_scale": "S",
+     "company_scale_class": "Small(50-200)",
+     "salary_low": 33600.0,
+     "salary_high": 50300.0,
+     "work_intensity": "moderate"
+    }
+   }
+  },
+  "seeker": {
+   "marketing-representative": {
+    "features": {
+     "naics2": "42",
+     "seniority": 2,
+     "role_family": "11",
+     "company_scale": "M",
+     "company_scale_class": "Medium(200-1k)",
+     "salary_low": 57600.0,
+     "salary_high": 86400.0,
+     "work_intensity": "high"
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.12,
+     "j2j": 0.011652431415399934,
+     "role_ever": 0.0
+    },
+    "u": 4.4283909205311955,
+    "rank": 2,
+    "u_cross_industry": 3.820331236361358,
+    "rank_cross_industry": 2
+   },
+   "services-sales": {
+    "features": {
+     "naics2": "54",
+     "seniority": 3,
+     "role_family": "41",
+     "company_scale": "L",
+     "company_scale_class": "Large(1k-10k)",
+     "salary_low": 62700.0,
+     "salary_high": 130300.0,
+     "work_intensity": "moderate"
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.06252174081713144,
+     "role_ever": 0.0
+    },
+    "u": 0.5711556515361326,
+    "rank": 7,
+    "u_cross_industry": -2.1589896449421415,
+    "rank_cross_industry": 10
+   },
+   "teaching": {
+    "features": {
+     "naics2": "61",
+     "seniority": 1,
+     "role_family": "25",
+     "company_scale": "S",
+     "company_scale_class": "Small(50-200)",
+     "salary_low": 56800.0,
+     "salary_high": 85100.0,
+     "work_intensity": "moderate"
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.12071148238428066,
+     "role_ever": 0.0
+    },
+    "u": 3.4790171792115574,
+    "rank": 4,
+    "u_cross_industry": 1.5422953439442408,
+    "rank_cross_industry": 3
+   },
+   "coordinator": {
+    "features": {
+     "naics2": "61",
+     "seniority": 3,
+     "role_family": "21",
+     "company_scale": "L",
+     "company_scale_class": "Large(1k-10k)",
+     "salary_low": 23400.0,
+     "salary_high": 48500.0,
+     "work_intensity": "moderate"
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.08695652173913043,
+     "j2j": 0.12071148238428066,
+     "role_ever": 0.0
+    },
+    "u": 3.7463262946761358,
+    "rank": 3,
+    "u_cross_industry": 0.40312820512589864,
+    "rank_cross_industry": 5
+   },
+   "retail-sales": {
+    "features": {
+     "naics2": "31",
+     "seniority": 1,
+     "role_family": "41",
+     "company_scale": "M",
+     "company_scale_class": "Medium(200-1k)",
+     "salary_low": 46000.0,
+     "salary_high": 69000.0,
+     "work_intensity": "moderate"
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.014723624913521657,
+     "role_ever": 0.0
+    },
+    "u": 1.5243990538573085,
+    "rank": 5,
+    "u_cross_industry": 1.376191832405749,
+    "rank_cross_industry": 4
+   },
+   "social-media-marketing": {
+    "features": {
+     "naics2": "11",
+     "seniority": 1,
+     "role_family": "13",
+     "company_scale": "S",
+     "company_scale_class": "Small(50-200)",
+     "salary_low": 33600.0,
+     "salary_high": 50300.0,
+     "work_intensity": "moderate"
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.001295720372681249,
+     "role_ever": 1.0
+    },
+    "u": 5.956828330185976,
+    "rank": 1,
+    "u_cross_industry": 5.765169727908222,
+    "rank_cross_industry": 1
+   },
+   "staffing-consultant": {
+    "features": {
+     "naics2": "54",
+     "seniority": 3,
+     "role_family": "27",
+     "company_scale": "S",
+     "company_scale_class": "Small(50-200)",
+     "salary_low": 40000.0,
+     "salary_high": 82000.0,
+     "work_intensity": "moderate"
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.06252174081713144,
+     "role_ever": 0.0
+    },
+    "u": 0.2853752169654231,
+    "rank": 9,
+    "u_cross_industry": -2.0314154621053153,
+    "rank_cross_industry": 8
+   },
+   "operations": {
+    "features": {
+     "naics2": "11",
+     "seniority": 3,
+     "role_family": "53",
+     "company_scale": "S",
+     "company_scale_class": "Small(50-200)",
+     "salary_low": 55000.0,
+     "salary_high": 113000.0,
+     "work_intensity": "moderate"
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.001295720372681249,
+     "role_ever": 0.0
+    },
+    "u": 1.2859874083578136,
+    "rank": 6,
+    "u_cross_industry": -0.9768362894332163,
+    "rank_cross_industry": 6
+   },
+   "bookkeeper": {
+    "features": {
+     "naics2": "11",
+     "seniority": 2,
+     "role_family": "43",
+     "company_scale": "L",
+     "company_scale_class": "Large(1k-10k)",
+     "salary_low": 68000.0,
+     "salary_high": 103000.0,
+     "work_intensity": "high"
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.001295720372681249,
+     "role_ever": 0.0
+    },
+    "u": -1.6319647813405975,
+    "rank": 15,
+    "u_cross_industry": -2.0471861152879733,
+    "rank_cross_industry": 9
+   },
+   "security": {
+    "features": {
+     "naics2": "11",
+     "seniority": 3,
+     "role_family": "11",
+     "company_scale": "L",
+     "company_scale_class": "Large(1k-10k)",
+     "salary_low": 55300.0,
+     "salary_high": 115000.0,
+     "work_intensity": "high"
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.001295720372681249,
+     "role_ever": 0.0
+    },
+    "u": -0.48686943376774156,
+    "rank": 11,
+    "u_cross_industry": -2.9965197830935524,
+    "rank_cross_industry": 14
+   },
+   "it-technician": {
+    "features": {
+     "naics2": "11",
+     "seniority": 3,
+     "role_family": "15",
+     "company_scale": "M",
+     "company_scale_class": "Medium(200-1k)",
+     "salary_low": 46000.0,
+     "salary_high": 95000.0,
+     "work_intensity": "high"
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.001295720372681249,
+     "role_ever": 0.0
+    },
+    "u": -0.2793989191747342,
+    "rank": 10,
+    "u_cross_industry": -2.5209494458353667,
+    "rank_cross_industry": 12
+   },
+   "distributor": {
+    "features": {
+     "naics2": "33",
+     "seniority": 3,
+     "role_family": "41",
+     "company_scale": "M",
+     "company_scale_class": "Medium(200-1k)",
+     "salary_low": 42000.0,
+     "salary_high": 88000.0,
+     "work_intensity": "high"
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.029658030686072298,
+     "role_ever": 0.0
+    },
+    "u": -1.004168745172076,
+    "rank": 13,
+    "u_cross_industry": -3.415715198559662,
+    "rank_cross_industry": 15
+   },
+   "information-security-engineer": {
+    "features": {
+     "naics2": "11",
+     "seniority": 3,
+     "role_family": "15",
+     "company_scale": "L",
+     "company_scale_class": "Large(1k-10k)",
+     "salary_low": 73000.0,
+     "salary_high": 151000.0,
+     "work_intensity": "high"
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.001295720372681249,
+     "role_ever": 0.0
+    },
+    "u": -2.2037070033317496,
+    "rank": 16,
+    "u_cross_industry": -4.656595704205754,
+    "rank_cross_industry": 19
+   },
+   "maintenance": {
+    "features": {
+     "naics2": "31",
+     "seniority": 3,
+     "role_family": "51",
+     "company_scale": "XL",
+     "company_scale_class": "Enterprise(>10k)",
+     "salary_low": 58000.0,
+     "salary_high": 121000.0,
+     "work_intensity": "high"
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.014723624913521657,
+     "role_ever": 0.0
+    },
+    "u": -1.5615634887063987,
+    "rank": 14,
+    "u_cross_industry": -3.610850907188083,
+    "rank_cross_industry": 16
+   },
+   "technical-product": {
+    "features": {
+     "naics2": "33",
+     "seniority": 4,
+     "role_family": "15",
+     "company_scale": "L",
+     "company_scale_class": "Large(1k-10k)",
+     "salary_low": 102000.0,
+     "salary_high": 211000.0,
+     "work_intensity": "high"
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.029658030686072298,
+     "role_ever": 0.0
+    },
+    "u": -2.367403500240777,
+    "rank": 17,
+    "u_cross_industry": -2.827005830362562,
+    "rank_cross_industry": 13
+   },
+   "data-scientist": {
+    "features": {
+     "naics2": "11",
+     "seniority": 5,
+     "role_family": "15",
+     "company_scale": "M",
+     "company_scale_class": "Medium(200-1k)",
+     "salary_low": 86000.0,
+     "salary_high": 257000.0,
+     "work_intensity": "high"
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.001295720372681249,
+     "role_ever": 0.0
+    },
+    "u": -3.2426276795641145,
+    "rank": 20,
+    "u_cross_industry": -4.227579924968257,
+    "rank_cross_industry": 17
+   },
+   "marketing-communications": {
+    "features": {
+     "naics2": "51",
+     "seniority": 6,
+     "role_family": "13",
+     "company_scale": "L",
+     "company_scale_class": "Large(1k-10k)",
+     "salary_low": 79000.0,
+     "salary_high": 236000.0,
+     "work_intensity": "moderate"
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.08731758727038788,
+     "role_ever": 0.0
+    },
+    "u": -2.6123857615796235,
+    "rank": 18,
+    "u_cross_industry": -4.282160015149541,
+    "rank_cross_industry": 18
+   },
+   "medical-affairs": {
+    "features": {
+     "naics2": "32",
+     "seniority": 3,
+     "role_family": "11",
+     "company_scale": "S",
+     "company_scale_class": "Small(50-200)",
+     "salary_low": 105000.0,
+     "salary_high": 219000.0,
+     "work_intensity": "high"
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.0,
+     "j2j": 0.009876958289959461,
+     "role_ever": 0.0
+    },
+    "u": -3.2338831639152867,
+    "rank": 19,
+    "u_cross_industry": -5.224076440306974,
+    "rank_cross_industry": 20
+   },
+   "technical-service": {
+    "features": {
+     "naics2": "32",
+     "seniority": 5,
+     "role_family": "47",
+     "company_scale": "L",
+     "company_scale_class": "Large(1k-10k)",
+     "salary_low": 37000.0,
+     "salary_high": 110000.0,
+     "work_intensity": "moderate"
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.03333333333333333,
+     "j2j": 0.009876958289959461,
+     "role_ever": 0.0
+    },
+    "u": -0.6288997600686497,
+    "rank": 12,
+    "u_cross_industry": -1.521341289352978,
+    "rank_cross_industry": 7
+   },
+   "front-receptionist": {
+    "features": {
+     "naics2": "11",
+     "seniority": 3,
+     "role_family": "43",
+     "company_scale": "L",
+     "company_scale_class": "Large(1k-10k)",
+     "salary_low": 21000.0,
+     "salary_high": 44000.0,
+     "work_intensity": "high"
+    },
+    "pair": {
+     "affil": 0.0,
+     "jaccard": 0.06896551724137931,
+     "j2j": 0.001295720372681249,
+     "role_ever": 0.0
+    },
+    "u": 0.5545991600715465,
+    "rank": 8,
+    "u_cross_industry": -2.1885310936800066,
+    "rank_cross_industry": 11
+   },
+   "B": {
+    "features": {
+     "seniority": 1,
+     "degree": "bachelor",
+     "n_jobs": 7,
+     "skills": [
+      "advertising",
+      "customer service",
+      "digital marketing",
+      "event planning",
+      "facebook"
+     ],
+     "current_salary": 59000,
+     "role_family": "27",
+     "past_naics2": [
+      "31",
+      "32",
+      "44",
+      "45",
+      "71",
+      "92"
+     ]
+    }
+   }
+  }
+ }
+}
