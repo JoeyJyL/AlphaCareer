@@ -8,7 +8,7 @@ skill_match), solved by accelerated proximal gradient descent (FISTA, `fit_beta`
 problem along a descending lambda path with warm starts. mu is selected first (beta = 0), then lambda, on
 the validation scenarios by mean(R@1, R@3), then MRR; ties go to the larger penalty. All sums are in sum
 units. After the last round, `refit_cross_industry` refits beta the same way with every insight applied
-wherever its scope matches (beta_cross_industry, the fit behind the paper's headline tables).
+wherever its scope matches (beta_cross_industry, used in Sec. 6.3 and 6.5).
 """
 import math
 from collections import defaultdict

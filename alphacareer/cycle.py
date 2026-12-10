@@ -4,7 +4,7 @@ Round t ranks the batch S^(t) with L_{t-1} (Algorithm 1), learns from its mismat
 insights with E_{t-1}, verifies every insight on the rankings of S^(1:t), seeds the general insight
 scheduled for round t, and calibrates L_t on S^(1:t) with mu and lambda selected on the validation
 scenarios. After the last round, beta is refit with every insight applied wherever its scope matches
-(beta_cross_industry, the fit behind the paper's headline tables) and L_T is saved with both fits. The
+(beta_cross_industry, used in Sec. 6.3 and 6.5) and L_T is saved with both fits. The
 agents' LLM calls do not depend on the library, so each agent is called once and its trace is reused;
 recorded traces (traces.jsonl) can be replayed instead of calling the agents.
 

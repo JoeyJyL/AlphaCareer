@@ -171,4 +171,4 @@ GENERAL = {side: {key: {"taxonomy_l1": l1, "claim": claim, "mechanism": mechanis
                         "condition_text": _CONDITION[key].replace("{who}", "candidate" if side == "employer" else side),
                         "inapplicability": _EXCEPTION[key]}
                   for key, (l1, claim, mechanism) in texts.items()}
-           for side, texts in _TEXT.items()}  # general-insight rule texts (six verbatim from the shipped library)
+           for side, texts in _TEXT.items()}  # general-insight rule texts

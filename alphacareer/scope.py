@@ -4,7 +4,7 @@ A scope is a conjunction of conditions on structured fields of the seeker (seeke
 (jd_*): AND across keys, ANY within a list, inclusive bounds. Skill tokens match as case-insensitive
 substrings of the seeker's skills, or as whole skills under skill_match="exact" (a mode a library may
 declare); jd_salary_min / jd_salary_max test the salary band (top >= min, bottom <= max); a company-scale
-value is a paper code S/M/L/XL or one of the five full size classes, compared exactly; the three *_none keys
+value is a code S/M/L/XL or one of the five full size classes, compared exactly; the three *_none keys
 hold when no listed value matches. On the employer side jd_naics2_in only widens the industry pin
 (library.pinned): it is not a posting condition, and `shared` / `implies` treat it as widening. `match` gives
 phi_k(x, y) = 1[(x, y) in A_k] on canonical scopes (an unknown key or a non-numeric bound fails closed);

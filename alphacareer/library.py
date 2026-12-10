@@ -6,9 +6,9 @@ uniform aggregate of L_0 (Algorithm 2), the ranking pi(x) and its metrics (Sec. 
 An insight's industry pins its scope: phi_k(x, y) = 1 only if I(x) = I_k and (x, y) in A_k; on the
 employer side jd_naics2_in widens the pin. General insights (industry "*") apply in every industry with
 the graded phi_k = f_key(x, y). A library's skill_match says how its scopes match skill tokens: "substring"
-(the paper's vocabulary, the default) or "exact" (whole skills), as its file declares. `Library.load(path,
+(the extraction vocabulary, the default) or "exact" (whole skills), as its file declares. `Library.load(path,
 cross_industry=True)` drops the pin and uses the influences refit that way (`beta_cross_industry`, the fit
-behind the paper's headline tables).
+used in Sec. 6.3 and 6.5).
 """
 import functools
 import hashlib
