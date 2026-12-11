@@ -1,10 +1,3 @@
-"""LLM access for every stage (agents of Eq. 1, Sec. 4.2; extractor, consolidator and verifier, Sec. 5.2-5.3).
-
-`LLM` is a stdlib client for the /v1/chat/completions endpoint of vLLM (OpenAI-compatible): one user
-message, temperature 0.2, thinking disabled (Sec. 6.2, Implementation), the max_tokens of each stage,
-retries with backoff and an optional JSONL disk cache keyed by sha256(model, prompt, temperature,
-max_tokens). Any callable prompt -> str can stand in for it (the tests use a scripted mock).
-"""
 import functools
 import hashlib
 import json
@@ -19,7 +12,6 @@ MAX_TOKENS = {"agent": 8000, "extract": 3000, "consolidate": 4000, "verify": 400
 
 
 def pmap(fn, items, workers=16):
-    """Order-preserving parallel map (thread pool)."""
     items = list(items)
     with ThreadPoolExecutor(max_workers=max(1, min(workers, len(items)))) as ex:
         return list(ex.map(fn, items))
@@ -38,7 +30,6 @@ class LLM:
                 self._cache.setdefault(row["key"], row["text"])
 
     def for_stage(self, stage):
-        """This client as a prompt -> str callable with the stage's max_tokens."""
         return functools.partial(self, max_tokens=MAX_TOKENS[stage])
 
     def __call__(self, prompt, max_tokens=None):
@@ -57,7 +48,7 @@ class LLM:
                 with urllib.request.urlopen(req, timeout=self.timeout) as r:
                     text = json.load(r)["choices"][0]["message"]["content"] or ""
                 break
-            except (OSError, ValueError, KeyError, IndexError, TypeError) as e:  # network, HTTP, bad reply
+            except (OSError, ValueError, KeyError, IndexError, TypeError) as e:
                 if attempt == self.retries - 1:
                     raise RuntimeError(f"LLM call failed after {self.retries} attempts: {e}") from e
                 time.sleep(min(2 ** (attempt + 1), 30))
@@ -69,7 +60,6 @@ class LLM:
 
 
 def parse_json(text, expect="object"):
-    """The outermost JSON object (or array) of a reply, after removing <think> blocks and code fences."""
     text = re.sub(r"<think>.*?</think>", "", text or "", flags=re.S).split("</think>")[-1]
     text = re.sub(r"^\s*```[\w-]*\s*$", "", text, flags=re.M)
     lo, hi, kind = ("{", "}", dict) if expect == "object" else ("[", "]", list)

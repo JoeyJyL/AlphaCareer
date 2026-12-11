@@ -1,9 +1,3 @@
-"""Algorithm 2 end to end on a synthetic market with a scripted mock LLM (also through the command line and
-the LLM client), and unit checks of the scope vocabulary and of the two calibration solvers. No network: the
-mock answers every prompt by its first line.
-
-    python -m unittest discover -s tests -p 'test_cycle.py' -v
-"""
 import hashlib
 import io
 import json
@@ -21,8 +15,8 @@ from scipy.optimize import minimize
 from scipy.special import expit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import alphacareer as ac  # noqa: E402
-from alphacareer import cycle, llm  # noqa: E402
+import alphacareer as ac
+from alphacareer import cycle, llm
 
 ROLES = {"assembler": "51", "analyst": "13", "technician": "17", "clerk": "43"}
 SKILLS = ["welding", "excel", "forklift operation", "data analysis", "customer service", "quality control",
@@ -31,9 +25,6 @@ SCALES = ["Startup(<50)", "Small(50-200)", "Medium(200-1k)", "Large(1k-10k)", "E
 
 
 def make_market():
-    """16 scenarios (10 train / 3 val / 3 test) in industries 31 and 52: 6 postings, 10 seekers and 3 hires
-    each. Planted: in industry 31 the hired seekers have held at most two jobs; hires take the
-    high-intensity postings; some hires return to a company they worked for (affil)."""
     rng, postings, profiles, scenarios = random.Random(7), [], [], []
     for s, split in enumerate(["train"] * 10 + ["val"] * 3 + ["test"] * 3):
         ind, decided = ("31", "52")[s % 2], f"2024-0{rng.randint(6, 9)}-01"
@@ -54,10 +45,10 @@ def make_market():
                      "salary": 30000 + 1000 * rng.randint(0, 50),
                      "startdate": f"{2012 + 2 * n}-0{rng.randint(1, 9)}-01"}
                     for n in range(n_jobs)]
-            if k < 3:  # a realized hire: seeker k takes posting k (one of the high-intensity ones)
+            if k < 3:
                 j = postings[-6 + k]
                 start = f"2024-0{rng.randint(1, 5)}-15"
-                if k == 0 and s % 3 == 0:  # a return to a former employer
+                if k == 0 and s % 3 == 0:
                     hist.insert(0, {"company": j["company"], "role": "clerk" if j["role"] != "clerk" else "analyst",
                                     "naics2": j["naics2"], "seniority": 1, "salary": 30000, "startdate": "2010-03-01"})
                 hist.append({"company": j["company"], "role": j["role"], "naics2": j["naics2"],
@@ -96,7 +87,7 @@ def mock_llm(prompt):
             hist, skills = p["work_history"], set(p["skills"])
             base = {a: 3 + _noise(a, p["id"]) for a in ac.AXES["employer"]}
             base["Skill & Requirement Coverage"] += 2 * len(skills & set(job["core_skill_requirements"]))
-            base["Industry & Organizational Affiliation Fit"] += len(hist) <= 2  # the signal, faintly
+            base["Industry & Organizational Affiliation Fit"] += len(hist) <= 2
             base["Seniority Fit"] += 3 - abs((hist[-1]["seniority"] if hist else 1) - job["seniority"])
             scores[p["id"]] = base
         return _agent_reply([p["id"] for p in pool], scores, "ranked_uids")
@@ -107,13 +98,13 @@ def mock_llm(prompt):
         for j in pool:
             base = {a: 3 + _noise(a, me["id"], j["id"]) for a in ac.AXES["seeker"]}
             base["Compensation Expectation"] += j["salary_high"] // 20000
-            base["Industry Outlook & Risk"] += j["work_intensity"] == "high"  # the signal, faintly
+            base["Industry Outlook & Risk"] += j["work_intensity"] == "high"
             scores[j["id"]] = base
         return _agent_reply([j["id"] for j in pool], scores, "ranked_job_keys")
     if first.startswith("You diagnose"):
         industry = re.search(r"Industry \(NAICS-2\): (\d+)", prompt).group(1)
         empty = "existing one.\n(empty)\n" in prompt
-        if "the_job_posting" in prompt:  # an empty library and a filled one get different scopes
+        if "the_job_posting" in prompt:
             l1 = "Role-Trajectory Fit"
             apps = ({"jd_seniority_min": 1, "seeker_n_jobs_max": 2}, {"jd_seniority_min": 2, "seeker_n_jobs_max": 1})
         else:
@@ -129,7 +120,7 @@ def mock_llm(prompt):
             "evidence": ["ignored"], "n_support_in_call": 2, "evidence_strength": "single"}},
             {"op": "ADD", "insight": {"taxonomy_l1": "Not an axis", "claim": "x", "mechanism": "y",
                                       "applicability": app}}])
-    if first.startswith("You maintain"):  # cells of industry 31 MERGE E1 + N1, the others AGGREGATE them
+    if first.startswith("You maintain"):
         cell = _json_between(prompt, "  and applicability.", "\n\n# TASK")
         if not (cell["existing_rules"] and cell["new_insights"]):
             return "[]"
@@ -137,7 +128,7 @@ def mock_llm(prompt):
             "taxonomy_l2": "", "claim": "Short histories are under-scored.", "mechanism": "Focus, not weakness.",
             "condition_text": "Applies when the history is short.", "inapplicability": "",
             "applicability": {"seeker_n_jobs_max": 3, "jd_work_intensity_in": ["high", "extreme"]}}}
-            for op in ("MERGE", "AGGREGATE")]  # the second op reuses members and is skipped
+            for op in ("MERGE", "AGGREGATE")]
         return "```json\n" + json.dumps(ops if "cell: industry 31 " in prompt else ops[::-1]) + "\n```"
     if first.startswith("You check one rule"):
         return '<think>\nreasoning\n</think>\n{"verdict": "supports", "reason": "the realized one would rise"}'
@@ -160,7 +151,7 @@ class TestCycle(unittest.TestCase):
         cls.tmp.cleanup()
 
     def test_outputs(self):
-        merged, aggregated = [], []  # a round-2 MERGE keeps its existing member's id and round_created
+        merged, aggregated = [], []
         for side in ac.SIDE_WORDS:
             out, _, summary = self.runs[side, 1]
             for name in ("library_round1.json", "library_round2.json", "traces.jsonl", "summary.json"):
@@ -187,16 +178,14 @@ class TestCycle(unittest.TestCase):
         self.assertTrue(merged and aggregated)
 
     def test_cross_industry_refit(self):
-        """After run() every insight of L_T has beta_cross_industry, and Library.load(path, cross_industry=True)
-        ranks with it: insight term sum_k beta_cross_industry_k phi_k without the pin, the summary's metrics."""
         val = set(self.market.split("val"))
         for side in ac.SIDE_WORDS:
             out, lib, summary = self.runs[side, 1]
             path = out / "library_round2.json"
             self.assertTrue(all(isinstance(i.beta_cross_industry, float) for i in ac.Library.load(path).insights))
             cross = ac.Library.load(path, cross_industry=True)
-            self.assertRaises(ValueError, cross.save, out / "cross.json")  # its beta is beta_cross_industry
-            self.assertRaises(ValueError, ac.Library.load, out / "library_round1.json", True)  # no such beta
+            self.assertRaises(ValueError, cross.save, out / "cross.json")
+            self.assertRaises(ValueError, ac.Library.load, out / "library_round1.json", True)
             traces = [json.loads(line) for line in (out / "traces.jsonl").read_text().splitlines()]
             cases = [self.market.case(tr) for tr in traces if tr["sid"] in val]
             for case in cases:
@@ -215,7 +204,6 @@ class TestCycle(unittest.TestCase):
                 self.assertEqual((a / name).read_text(), (b / name).read_text(), (side, name))
 
     def test_replay(self):
-        """Recorded traces replace every agent call."""
         out = self.runs["seeker", 1][0]
         traces = [json.loads(line) for line in (out / "traces.jsonl").read_text().splitlines()]
 
@@ -227,8 +215,6 @@ class TestCycle(unittest.TestCase):
             self.assertEqual((Path(d) / "library_round2.json").read_text(), (out / "library_round2.json").read_text())
 
     def test_cli(self):
-        """cycle.main through the LLM client (urlopen patched to the mock) equals run(); a re-run is served
-        entirely from --cache."""
         bodies = []
 
         def urlopen(req, timeout):
@@ -245,7 +231,7 @@ class TestCycle(unittest.TestCase):
                 cycle.main(argv + ["--out", f"{d}/run1"])
                 n = len(bodies)
                 cycle.main(argv + ["--out", f"{d}/run2"])
-            self.assertEqual(len(bodies), n)  # the second run made no request
+            self.assertEqual(len(bodies), n)
             self.assertEqual({b["max_tokens"] for b in bodies}, set(llm.MAX_TOKENS.values()))
             self.assertTrue(all(b["temperature"] == 0.2 and b["chat_template_kwargs"] == {"enable_thinking": False}
                                 for b in bodies))
@@ -254,7 +240,6 @@ class TestCycle(unittest.TestCase):
                                  (self.runs["seeker", 1][0] / "library_round2.json").read_text())
 
     def test_input_errors(self):
-        """Inputs the cycle cannot use raise ValueError before any LLM call."""
         hires = [{"posting": "p", "seeker": "u"}, {"posting": "p", "seeker": "v"}]
         with self.assertRaisesRegex(ValueError, "two hires"):
             ac.Market([{"id": "p"}], [{"id": "u"}, {"id": "v"}], [{"id": 0, "industry": "52", "hires": hires}])
@@ -268,7 +253,7 @@ class TestCycle(unittest.TestCase):
     def test_agent_prompt_and_views(self):
         call = self.market.calls("employer", [0])[0]
         text = ac.render_prompt(call, self.market)
-        self.assertNotIn('"salary": ', text)  # past salaries are not shown, current_salary is
+        self.assertNotIn('"salary": ', text)
         self.assertNotIn('"sex"', text)
         self.assertIn('"current_salary"', text)
         self.assertNotIn("{n}", text)
@@ -303,24 +288,24 @@ class TestScope(unittest.TestCase):
         self.assertEqual(self.sf["past_naics2"], {"52", "54"})
 
     def test_match(self):
-        self.assertTrue(self.m(seeker_skills_any=["marketing"], jd_seniority_min=1))  # substring
+        self.assertTrue(self.m(seeker_skills_any=["marketing"], jd_seniority_min=1))
         self.assertFalse(self.m(seeker_skills_any=["sales"]))
-        self.assertTrue(self.m(jd_company_scale_in=["S"]))  # paper code vs the posting's class
-        self.assertTrue(self.m(jd_company_scale_in=["startup(<50)"]))  # full class, case-insensitive
-        self.assertFalse(self.m(jd_company_scale_in=["Small(50-200)"]))  # never folded into "S"
+        self.assertTrue(self.m(jd_company_scale_in=["S"]))
+        self.assertTrue(self.m(jd_company_scale_in=["Startup"]))
+        self.assertTrue(self.m(jd_company_scale_in=["startup(<50)"]))
+        self.assertFalse(self.m(jd_company_scale_in=["Small(50-200)"]))
         self.assertFalse(self.m(jd_company_scale_in=["M"]))
-        self.assertFalse(self.m(seeker_skills_none=["excel"]))  # negative keys
+        self.assertFalse(self.m(seeker_skills_none=["excel"]))
         self.assertTrue(self.m(seeker_skills_none=["python"], seeker_past_naics2_none=["31"]))
         self.assertFalse(self.m(jd_role_family_none=["13"]))
-        self.assertTrue(self.m(jd_salary_min=65000, jd_salary_max=45000))  # band overlap
+        self.assertTrue(self.m(jd_salary_min=65000, jd_salary_max=45000))
         self.assertFalse(self.m(jd_salary_min=75000))
         self.assertFalse(self.m(jd_salary_max=35000))
         self.assertTrue(self.m(jd_work_intensity_in=["high"], seeker_degree_in=["master", "mba"]))
-        self.assertFalse(self.m(seeker_unknown_key=1))  # fails closed
+        self.assertFalse(self.m(seeker_unknown_key=1))
         self.assertFalse(self.m(jd_salary_min="abc"))
 
     def test_skill_match(self):
-        """Skill tokens match as substrings, or as whole skills in a library that declares "skill_match": "exact"."""
         sf, scope = {"skills": {"accounting"}}, {"seeker_skills_any": ["c"], "jd_seniority_min": 1}
         self.assertTrue(ac.match(scope, sf, self.jf))
         self.assertFalse(ac.match(scope, sf, self.jf, skill_match="exact"))
@@ -338,7 +323,7 @@ class TestScope(unittest.TestCase):
 
     def test_validate(self):
         v = lambda app, **kw: ac.validate(app, "seeker", **kw)
-        self.assertIsNone(v({"seeker_n_jobs_max": 2, "seeker_degree_in": ["master"]}))  # one-sided
+        self.assertIsNone(v({"seeker_n_jobs_max": 2, "seeker_degree_in": ["master"]}))
         five = {"jd_seniority_min": 1, "jd_seniority_max": 5, "seeker_n_jobs_max": 2, "seeker_degree_in": ["master"],
                 "jd_work_intensity_in": ["high"]}
         self.assertIsNone(v(five))
@@ -348,7 +333,7 @@ class TestScope(unittest.TestCase):
         self.assertIsNone(v({"jd_seniority_min": 5, "jd_seniority_max": 3, "seeker_n_jobs_max": 2}))
         raw = {"JD_company_scale_in": "small(50-200)", "seeker_role_family_in": ["Sales and Related"]}
         self.assertEqual(v(raw), {"jd_company_scale_in": ["Small(50-200)"], "seeker_role_family_in": ["41"]})
-        widen = {"jd_naics2_in": ["31"], "seeker_n_jobs_max": 2}  # employer side: only widens the pin
+        widen = {"jd_naics2_in": ["31"], "seeker_n_jobs_max": 2}
         self.assertIsNotNone(v(widen))
         self.assertIsNone(ac.validate(widen, "employer"))
 
@@ -360,7 +345,7 @@ class TestScope(unittest.TestCase):
                              "seeker_skills_none": ["sql"]})
         self.assertTrue(ac.implies(a, s, "seeker") and ac.implies(b, s, "seeker"))
         self.assertFalse(ac.implies(s, a, "seeker"))
-        c = {**b, "jd_naics2_in": ["31", "33"]}  # employer side: jd_naics2_in widens
+        c = {**b, "jd_naics2_in": ["31", "33"]}
         self.assertEqual(ac.shared([a, c], "employer"), {**s, "jd_naics2_in": ["31", "33"]})
         self.assertFalse(ac.implies(c, s, "employer"))
         self.assertTrue(ac.implies(b, c, "employer") and ac.implies(c, {**s, "jd_naics2_in": ["31", "33"]}, "employer"))
@@ -370,7 +355,7 @@ class TestCalibration(unittest.TestCase):
     def test_weight_sign(self):
         rng = np.random.default_rng(0)
         D, w_true = rng.normal(size=(600, 7)), np.array([1.5, -1.0, 0, 0, 0, 0, 0.5])
-        D[rng.random(600) > expit(D @ w_true)] *= -1  # orient each pair so the realized one wins as planted
+        D[rng.random(600) > expit(D @ w_true)] *= -1
         w = ac.fit_weights(D, 1.0)
         self.assertGreater(w[0], 0.5)
         self.assertLess(w[1], -0.3)

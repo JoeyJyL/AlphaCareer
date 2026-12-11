@@ -1,13 +1,3 @@
-"""Structured features of seekers and postings that insight scopes test (Sec. 5.2, Insight schema), and the
-four objective pair features behind the library's general insights (Sec. 6.5, Table "Example insights", and
-Sec. 6.6, Case Study): affil (worked at the posting's company), jaccard (skill-word overlap), j2j
-(NAICS-2 job-to-job transition probability) and role_ever (held the posting's role before).
-
-Features read the as-of views of data.py: a seeker's "most recent job" is the last entry of its view
-history (oldest first). A general insight has phi_k(x, y) = f_key(x, y) in [0, 1] and applies in every
-industry; GENERAL holds its rule text per side and GENERAL_SCHEDULE the round of the cycle (Algorithm 2)
-whose calibration seeds it.
-"""
 import functools
 import json
 import math
@@ -22,7 +12,6 @@ GENERAL_SCHEDULE = {"employer": {2: "affil", 3: "jaccard", 4: "j2j"},
 
 
 def num(v):
-    """A finite float from a number or numeric string, else None."""
     if isinstance(v, str):
         try:
             v = float(v.strip().replace(",", "").replace("_", ""))
@@ -44,7 +33,6 @@ def as_salary(v):
 
 
 def code2(v):
-    """A two-digit code string (NAICS-2 or SOC major group), else None."""
     if isinstance(v, float) and v.is_integer():
         v = int(v)
     s = "" if v is None or isinstance(v, bool) else str(v).strip()
@@ -52,9 +40,8 @@ def code2(v):
 
 
 def scale_class(v):
-    """The company-size class string ("Startup(<50)" ... "Enterprise(>10k)") matching v, ignoring case/space."""
     key = "".join(v.lower().split()) if isinstance(v, str) else None
-    return next((c for c in SCALES if "".join(c.lower().split()) == key), None)
+    return next((c for c in SCALES if key in ("".join(c.lower().split()), c.split("(")[0].lower())), None)
 
 
 def seeker_features(view):
@@ -74,13 +61,12 @@ def posting_features(view):
     return {"naics2": code2(view.get("naics2")), "seniority": as_int(view.get("seniority")),
             "role_family": code2(view.get("role_family")),
             "company_scale": SCALES[cls] if cls else (raw if raw in ("S", "M", "L", "XL") else None),
-            "company_scale_class": cls,  # kept so that full-class scope values are compared exactly
+            "company_scale_class": cls,
             "salary_low": as_salary(view.get("salary_low")), "salary_high": as_salary(view.get("salary_high")),
             "work_intensity": wi if wi in INTENSITIES else None}
 
 
 def tokens(items):
-    """Words longer than two characters of a list of strings (lowercase, [^a-z0-9 ] -> space)."""
     if not isinstance(items, (list, tuple)):
         return set()
     return {w for s in items if s is not None
@@ -89,13 +75,10 @@ def tokens(items):
 
 @functools.lru_cache(maxsize=4)
 def load_j2j(path=None):
-    """The NAICS-2 job-to-job transition matrix {from: {to: p}} (default: the shipped library file)."""
     return json.loads(Path(path or J2J_FILE).read_text(encoding="utf-8"))
 
 
 def pair_features(seeker_view, posting_view, j2j):
-    """affil, jaccard, j2j and role_ever of one (seeker, posting) pair; the history excludes the posting's
-    own (company, role)."""
     company, role = posting_view.get("company"), posting_view.get("role")
     hist = [e for e in seeker_view.get("history") or []
             if not (company is not None and role and (e.get("company"), e.get("role")) == (company, role))]
@@ -124,7 +107,7 @@ _EXCEPTION = {
     "j2j": "The most recent job before the decision, or the posting, has no recorded industry.",
     "role_ever": "The only past job in the posting's role is at the posting's own company, or it started on or after "
                  "the decision (such jobs are not counted); postings without a recorded role."}
-_TEXT = {  # (dimension, claim, mechanism) per side and feature
+_TEXT = {
     "employer": {
         "affil": ("Industry & Organizational Affiliation Fit",
                   "Candidates who have already worked at the hiring company are hired far more often than their "
@@ -171,4 +154,4 @@ GENERAL = {side: {key: {"taxonomy_l1": l1, "claim": claim, "mechanism": mechanis
                         "condition_text": _CONDITION[key].replace("{who}", "candidate" if side == "employer" else side),
                         "inapplicability": _EXCEPTION[key]}
                   for key, (l1, claim, mechanism) in texts.items()}
-           for side, texts in _TEXT.items()}  # general-insight rule texts
+           for side, texts in _TEXT.items()}

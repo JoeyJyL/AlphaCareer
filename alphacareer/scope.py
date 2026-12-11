@@ -1,20 +1,7 @@
-"""Scopes A_k over the applicability vocabulary of the extraction prompt (Sec. 5.2, Appendix A.4).
-
-A scope is a conjunction of conditions on structured fields of the seeker (seeker_*) and of the posting
-(jd_*): AND across keys, ANY within a list, inclusive bounds. Skill tokens match as case-insensitive
-substrings of the seeker's skills, or as whole skills under skill_match="exact" (a mode a library may
-declare); jd_salary_min / jd_salary_max test the salary band (top >= min, bottom <= max); a company-scale
-value is a code S/M/L/XL or one of the five full size classes, compared exactly; the three *_none keys
-hold when no listed value matches. On the employer side jd_naics2_in only widens the industry pin
-(library.pinned): it is not a posting condition, and `shared` / `implies` treat it as widening. `match` gives
-phi_k(x, y) = 1[(x, y) in A_k] on canonical scopes (an unknown key or a non-numeric bound fails closed);
-`validate` accepts a new scope only if every condition is executable; `shared` and `implies` serve
-Consolidation (Sec. 5.3).
-"""
 from .features import code2, num, scale_class
 from .prompts import DEGREES, INTENSITIES, SOC_MAJOR
 
-KEYS = {  # key -> (entity, kind, feature)
+KEYS = {
     "seeker_seniority_min": ("seeker", "min", "seniority"), "seeker_seniority_max": ("seeker", "max", "seniority"),
     "seeker_degree_in": ("seeker", "in", "degree"), "seeker_skills_any": ("seeker", "substr", "skills"),
     "seeker_n_jobs_min": ("seeker", "min", "n_jobs"), "seeker_n_jobs_max": ("seeker", "max", "n_jobs"),
@@ -70,8 +57,6 @@ def _test(kind, feature, v, f, exact):
 
 
 def match(scope, seeker_f, posting_f, skip=(), skill_match="substring"):
-    """True iff the (seeker, posting) features satisfy every condition of the scope (keys in `skip` ignored);
-    skill tokens match as substrings of a skill, or with skill_match="exact" as a whole skill."""
     for key, v in scope.items():
         if key in skip:
             continue
@@ -84,7 +69,6 @@ def match(scope, seeker_f, posting_f, skip=(), skill_match="substring"):
 
 
 def _item(feature, kind, t):
-    """One list value in canonical form, or None if it does not parse."""
     s = t.strip() if isinstance(t, str) else None
     if feature == "degree":
         return s.lower() if s and s.lower() in DEGREES else None
@@ -121,10 +105,6 @@ def _norm(key, v):
 
 
 def validate(applicability, side, max_keys=4):
-    """The canonical scope of a NEW insight of `side`, or None if it is not executable: only vocabulary keys,
-    every value parses, >= 1 jd_* and >= 1 seeker_* key (one selects the agents, the other the counterparts,
-    on either side; the employer side's jd_naics2_in does not count), at most `max_keys` keys (None = no
-    limit), no *_min above its *_max."""
     if not isinstance(applicability, dict) or not applicability:
         return None
     out = {}
@@ -142,9 +122,6 @@ def validate(applicability, side, max_keys=4):
 
 
 def shared(scopes, side):
-    """The conditions every scope has, widened to cover all of them: min of *_min, max of *_max, union of
-    positive lists, intersection of *_none lists (MERGE, Sec. 5.3); on the employer side jd_naics2_in is the
-    union over the scopes that have it."""
     out = {}
     for key in sorted(set(scopes[0]).intersection(*scopes[1:])):
         kind, vals = KEYS[key][1] if key in KEYS else None, [s[key] for s in scopes]
@@ -162,8 +139,6 @@ def shared(scopes, side):
 
 
 def implies(narrow, wide, side):
-    """True if every pair in scope `narrow` is also in scope `wide` (checked key by key; conservative); on the
-    employer side the industries jd_naics2_in adds to the pin must be covered by those of `wide`."""
     if side == "employer":
         if not set(_values(narrow.get("jd_naics2_in", ()))) <= set(_values(wide.get("jd_naics2_in", ()))):
             return False

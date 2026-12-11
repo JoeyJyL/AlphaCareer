@@ -1,15 +1,3 @@
-"""The market of Sec. 3 and Sec. 6.1: postings, seeker profiles and hiring scenarios S = (J, C, G), the agent
-calls they define (Definition 1), the as-of views the library reads, and the observations o_m (Sec. 4.2).
-The input files of `Market.load(folder)` are described in README.md, "Data formats".
-
-Each realized hire (j*, c*) gives two calls: the employer of j* ranks all scenario seekers and c* ranks
-all scenario postings; a posting or a seeker in two hires of one scenario raises ValueError. The agent's
-industry I(x) is the NAICS-2 of the posting (employer) or of the seeker's most recent job, else the
-scenario's anchor industry; an agent with neither raises ValueError. as_of = the hire's start date if
-given, else the scenario decision date. Profiles are read as of as_of: only positions started strictly
-before it, and on the employer side without the posting's own (company, role); the agents see the same cut
-profiles, without past salaries, demographics or end dates on/after as_of (current_salary is kept).
-"""
 import json
 import re
 from collections import defaultdict
@@ -27,7 +15,6 @@ POSTING_KEYS = ("company", "role", "role_family", "naics2", "seniority", "compan
 
 
 def iso_day(s):
-    """'YYYY-MM-DD' of a date string ('YYYY-M-D', 'YYYY-MM' = day 1, a time part is ignored), else None."""
     m = re.fullmatch(r"(\d{4})-(\d{1,2})(?:-(\d{1,2}))?(?:[T ].*)?", s.strip()) if isinstance(s, str) else None
     try:
         return date(int(m[1]), int(m[2]), int(m[3] or 1)).isoformat() if m else None
@@ -36,7 +23,6 @@ def iso_day(s):
 
 
 def _dated(profile, as_of=None, exclude=None):
-    """[(start, entry)] of the positions started strictly before as_of, oldest first (stable), minus exclude."""
     out = [(iso_day(e.get("startdate")), e) for e in profile.get("work_history") or [] if isinstance(e, dict)]
     as_of = iso_day(as_of) or as_of
     return sorted(((d, e) for d, e in out if d and (as_of is None or d < as_of)
@@ -44,8 +30,6 @@ def _dated(profile, as_of=None, exclude=None):
 
 
 def seeker_view(profile, as_of, exclude=None):
-    """What scopes and pair features read of a seeker as of a date: degree, skills, current salary and the
-    work history (oldest first) started strictly before as_of, minus entries equal to exclude=(company, role)."""
     hist = [e for _, e in _dated(profile, as_of, exclude)]
     degree = profile.get("degree").strip().lower() if isinstance(profile.get("degree"), str) else None
     return {"id": str(profile["id"]), "degree": degree if degree in DEGREES else None,
@@ -71,7 +55,7 @@ class Market:
                 raise ValueError(f"{c['call']}: no industry (no two-digit naics2 and no anchor industry)")
             if self._calls.setdefault(c["call"], c) is not c:
                 raise ValueError(f"{c['call']}: {c['agent']} is in two hires of scenario {c['sid']}")
-        index = defaultdict(list)  # (kind, key) -> [(worker, dated history, position index)]
+        index = defaultdict(list)
         for wid, p in self.profiles.items():
             hist = _dated(p)
             for i, (_, e) in enumerate(hist):
@@ -112,13 +96,12 @@ class Market:
                    "industry": (code2(hist[-1].get("naics2")) if hist else None) or anchor, "as_of": as_of,
                    "pool": [x for x in map(str, s.get("postings") or []) if x in self.postings]}
 
-    def _exclude(self, call):  # employer side: the posting's own (company, role)
+    def _exclude(self, call):
         j = self.postings[call["agent"]]
         key = (j.get("company"), j.get("role"))
         return None if None in key else key
 
     def views(self, call, ids):
-        """(agent view, {counterpart id: view}) of a call, as of call["as_of"]."""
         if call["side"] == "employer":
             ex = self._exclude(call)
             return (posting_view(self.postings[call["agent"]]),
@@ -127,7 +110,6 @@ class Market:
                 {c: posting_view(self.postings[c]) for c in ids})
 
     def case(self, trace):
-        """The trace with the views and pair features of its evaluated counterparts (library.Case)."""
         agent, cps = self.views(self._calls[trace["call"]], trace["cands"])
         j2j, emp = self.j2j, trace["side"] == "employer"
         pair = {c: pair_features(v, agent, j2j) if emp else pair_features(agent, v, j2j) for c, v in cps.items()}
@@ -142,7 +124,6 @@ class Market:
         return out
 
     def shown(self, call):
-        """What the agent LLM reads (Eq. 1): its own posting or profile, and its pool in scenario order."""
         if call["side"] == "employer":
             ex = self._exclude(call)
             return (dict(self.postings[call["agent"]]),
@@ -151,11 +132,6 @@ class Market:
                 [dict(self.postings[c]) for c in call["pool"]])
 
     def observations(self, call, k=5):
-        """o_m: up to k records of comparable workers, positions/moves started strictly before the scenario
-        decision date, most recent first, tier by tier; scenario seekers are never observed (Sec. 4.2).
-        Employer: past holders of the posting's (company, role), then of its role at other companies of its
-        industry. Seeker: the next move of peers who held the seeker's last (company, role), then any role
-        at that company, then that role elsewhere."""
         scen = self.scenarios[call["sid"]]
         decided, seen = iso_day(scen.get("decision_date")), set(map(str, scen.get("seekers") or []))
         brief = lambda e, *more: {"role": e.get("role"), "industry": e.get("naics2"), **{m: e.get(m) for m in more}}

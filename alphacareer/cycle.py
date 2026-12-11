@@ -1,16 +1,3 @@
-"""The self-evolving cycle for one side (Sec. 5.1, Algorithm 2), and its command line.
-
-Round t ranks the batch S^(t) with L_{t-1} (Algorithm 1), learns from its mismatches, consolidates the new
-insights with E_{t-1}, verifies every insight on the rankings of S^(1:t), seeds the general insight
-scheduled for round t, and calibrates L_t on S^(1:t) with mu and lambda selected on the validation
-scenarios. After the last round, beta is refit with every insight applied wherever its scope matches
-(beta_cross_industry, used in Sec. 6.3 and 6.5) and L_T is saved with both fits. The
-agents' LLM calls do not depend on the library, so each agent is called once and its trace is reused;
-recorded traces (traces.jsonl) can be replayed instead of calling the agents.
-
-    python -m alphacareer.cycle --data DIR --side employer --out runs/employer \\
-        --llm-url http://127.0.0.1:8000/v1 --model Qwen3.5-9B [--traces runs/employer/traces.jsonl]
-"""
 import argparse
 import json
 import random
@@ -25,7 +12,6 @@ from .llm import LLM
 
 
 def assign_rounds(scenarios, T=4, seed=1028):
-    """Batches S^(1..T): scenarios stratified by anchor industry and dealt round-robin after a shuffle."""
     groups, rng, batches, offset = defaultdict(list), random.Random(seed), [[] for _ in range(T)], 0
     for s in scenarios:
         groups[str(s.get("industry"))].append(s["id"])
@@ -39,15 +25,10 @@ def assign_rounds(scenarios, T=4, seed=1028):
 
 
 def evaluate(cases, lib):
-    """Metrics of the realized counterparts' ranks under a library (Sec. 6.2, Metrics)."""
     return metrics([rank(c.trace, c.utility(lib)).index(c.trace["gt"]) + 1 for c in cases])
 
 
 def run(market, llm, side, out, T=4, batches=None, general=None, traces=(), workers=16):
-    """Algorithm 2 for `side`; writes library_round{t}.json, traces.jsonl and summary.json (the last round also
-    under the cross-industry fit) to `out` and returns (L_T with both fits, per-round summary). `llm` is any
-    prompt -> str callable (an `LLM` uses per-stage limits). `general` = {round: pair feature} (default
-    GENERAL_SCHEDULE[side]) is checked, like the validation split, before any LLM call."""
     general = GENERAL_SCHEDULE[side] if general is None else general
     if batches is None and T < 1:
         raise ValueError(f"T = {T}: the cycle needs at least one round")
@@ -73,19 +54,19 @@ def run(market, llm, side, out, T=4, batches=None, general=None, traces=(), work
         return [market.case(recorded[c["call"]]) for c in calls if c["call"] in recorded]
 
     val, test = cases(market.split("val")), cases(market.split("test"))
-    lib, seen, summary = Library.uniform(side), [], []
+    lib, seen, summary = Library(side), [], []
     for t in range(1, len(batches) + 1):
         batch = cases(batches[t - 1])
-        for case in batch:  # Ranking with L_{t-1}
+        for case in batch:
             case.order = rank(case.trace, case.utility(lib))
         mismatches = [c for c in batch if c.order.index(c.trace["gt"]) >= K_HIT]
-        new = learning.extract(mismatches, lib, t, stage("extract"), workers)  # Learning
+        new = learning.extract(mismatches, lib, t, stage("extract"), workers)
         merged = refinement.consolidate(lib.insights, new, t, side, stage("consolidate"), workers)
         seen += batch
-        kept = refinement.verify(merged, seen, side, stage("verify"), workers, lib.skill_match)  # Refinement
+        kept = refinement.verify(merged, seen, side, stage("verify"), workers, lib.skill_match)
         if general.get(t):
             kept.append(general_insight(side, general[t], t))
-        lib = calibration.calibrate(seen, val, kept, side, t, lib.skill_match)  # Calibration -> L_t
+        lib = calibration.calibrate(seen, val, kept, side, t, lib.skill_match)
         lib.save(out / f"library_round{t}.json")
         with open(out / "traces.jsonl", "w", encoding="utf-8") as f:
             f.writelines(json.dumps(tr) + "\n" for tr in recorded.values())
@@ -93,9 +74,9 @@ def run(market, llm, side, out, T=4, batches=None, general=None, traces=(), work
                         "consolidated": len(merged), "insights": len(kept),
                         "active": sum(1 for i in lib.insights if i.beta), "hyper": lib.hyper,
                         "val": evaluate(val, lib), "test": evaluate(test, lib) if test else None})
-    lib = calibration.refit_cross_industry(lib, seen, val)  # after the last round: beta_cross_industry
+    lib = calibration.refit_cross_industry(lib, seen, val)
     path = out / f"library_round{lib.round}.json"
-    lib.save(path)  # L_T with both fits
+    lib.save(path)
     cross = Library.load(path, cross_industry=True)
     summary[-1].update({"val_cross_industry": evaluate(val, cross),
                         "test_cross_industry": evaluate(test, cross) if test else None})
@@ -104,7 +85,6 @@ def run(market, llm, side, out, T=4, batches=None, general=None, traces=(), work
 
 
 def parse_schedule(text):
-    """--general: '2:affil,3:jaccard' -> {2: 'affil', 3: 'jaccard'}; 'none' -> {}."""
     if text.strip().lower() == "none":
         return {}
     out = {}

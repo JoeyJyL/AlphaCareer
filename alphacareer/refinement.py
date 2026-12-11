@@ -1,15 +1,3 @@
-"""Refinement (Sec. 5.3, Appendix A.5-A.6): Consolidation and Verification.
-
-Consolidation runs the consolidation prompt once per taxonomy cell (industry, dimension) that received a
-new insight and holds at least two (general insights excluded). Each MERGE / AGGREGATE operation needs
->= 2 known, unused members including a new one. MERGE takes the scope all members share (scope.shared)
-and keeps the first existing member's id; AGGREGATE takes the LLM's scope if it is valid and implied by
-every member, else the shared one, under a new id. Evidence is united; validity and beta are reset.
-Insights no operation uses are kept. Verification judges every non-general insight on up to M of its
-applicable rankings of S^(1:t) (each ranked in its own round, the insight's evidence rankings excluded):
-a ranking applies when phi_k (under the skill_match of the library being built) is not constant on its
-window W(x). It keeps n+ > n- with v_k = (n+ - n-) / (n+ + n-).
-"""
 import hashlib
 import json
 from collections import Counter, defaultdict
@@ -36,7 +24,6 @@ def _cell_prompt(industry, l1, existing, new, side):
 
 
 def _combine(kind, members, n_existing, d, t, side):
-    """The insight replacing `members` (existing ones first), or None if the operation is skipped."""
     first = members[0]
     rule = {f: text(d.get(f)) for f in TEXT}
     if kind == "MERGE":
@@ -71,7 +58,7 @@ def _apply(ops, existing, new, t, side):
         if (kind not in ("MERGE", "AGGREGATE") or len(names) < 2 or not any(n.startswith("N") for n in names)
                 or any(n not in labels or n in used for n in names)):
             continue
-        names.sort(key=lambda n: n[0] != "E")  # existing members first, in the LLM's order
+        names.sort(key=lambda n: n[0] != "E")
         res = _combine(kind, [labels[n] for n in names], sum(n[0] == "E" for n in names),
                        op.get("insight") if isinstance(op.get("insight"), dict) else {}, t, side)
         if res is not None:
@@ -81,7 +68,6 @@ def _apply(ops, existing, new, t, side):
 
 
 def consolidate(previous, new, t, side, llm, workers=16):
-    """E_{t-1} and the new insights of round t, consolidated cell by cell (general insights first)."""
     cells = defaultdict(lambda: ([], []))
     for k, group in ((0, previous), (1, new)):
         for ins in group:
@@ -112,7 +98,6 @@ def _verify_prompt(ins, case, flags):
 
 
 def verify(insights, history, side, llm, workers=16, skill_match="substring"):
-    """The insights retained by Verification (general insights pass through); phi_k under `skill_match`."""
     jobs = []
     for k, ins in enumerate(insights):
         if ins.general:

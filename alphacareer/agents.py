@@ -1,10 +1,3 @@
-"""The employer and seeker agents f_m of Eq. 1 (Sec. 4.2, Appendix A.1-A.2): one LLM call scores the whole pool
-on the six dimensions, ranks it holistically and gives evidence for its top five. The reply becomes a
-decision trace {"call", "side", "sid", "agent", "industry", "gt", "cands", "scores", "rationale"}: cands =
-the ranked pool members (first occurrence) in holistic order, so h(y) = 1 + cands.index(y); scores rounded
-half up and clipped to 0..10 (missing -> None); rationales for ranked ids. A call whose ranking omits y*
-or ranks fewer than two counterparts gives no trace and is skipped for training and evaluation.
-"""
 import json
 import math
 
@@ -16,7 +9,6 @@ RANK_KEY = {"employer": "ranked_uids", "seeker": "ranked_job_keys"}
 
 
 def render(call, market):
-    """The Appendix A.1 / A.2 prompt of one agent: its own side, its observations and its pool, as JSON."""
     own, pool = market.shown(call)
     obs = market.observations(call)
     peers = json.dumps(obs, indent=2) if obs else "None"
@@ -40,7 +32,6 @@ def _axis_value(entry, axis):
 
 
 def parse(text, call):
-    """The trace of one agent reply, or None when y* is not ranked or fewer than two are."""
     r = parse_json(text, "object") or {}
     pool, cands = set(call["pool"]), []
     ranked = r.get(RANK_KEY[call["side"]])
@@ -60,6 +51,5 @@ def parse(text, call):
 
 
 def run(calls, market, llm, workers=16):
-    """Algorithm 1, line 1, for every call: the traces (None where the reply is unusable)."""
     texts = pmap(lambda c: llm(render(c, market)), calls, workers)
     return [parse(t, c) for t, c in zip(texts, calls)]

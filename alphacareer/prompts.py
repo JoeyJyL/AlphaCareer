@@ -1,21 +1,13 @@
-"""The five Appendix prompts of the paper, verbatim, and the fixed vocabularies they refer to.
-
-Appendix A.1-A.2: EMPLOYER_PROMPT and SEEKER_PROMPT, the agents f_m of Eq. 1 (Sec. 4.2). Appendix A.4-A.6:
-EXTRACT_PROMPT (Learning, Sec. 5.2), CONSOLIDATE_PROMPT and VERIFY_PROMPT (Refinement, Sec. 5.3), with the
-side-dependent words of the table in Appendix A.4 (SIDE_WORDS). VOCABULARY is the applicability vocabulary
-of the extraction prompt, which the consolidation prompt repeats.
-`fill` substitutes {name} placeholders in one pass, so the JSON braces of the templates stay literal.
-"""
 import re
 
-LETTER = {"employer": "E", "seeker": "S"}  # paper m in {E, S}; first letter of insight ids
-AXES = {  # the evaluation dimensions D_m of the rationale layer; order = weight index = axis index
+LETTER = {"employer": "E", "seeker": "S"}
+AXES = {
     "employer": ["Industry & Organizational Affiliation Fit", "Skill & Requirement Coverage",
                  "Role-Trajectory Fit", "Seniority Fit", "Compensation Fit", "Education & Field Relevance"],
     "seeker": ["Career Growth & Progression", "Compensation Expectation", "Industry Outlook & Risk",
                "Team / Company Culture Fit", "Commute & Relocation", "Competition-Aware Self-Assessment"],
 }
-NAICS2_LABELS = {  # public NAICS 2017 sector names
+NAICS2_LABELS = {
     "11": "Agriculture, Forestry, Fishing and Hunting", "21": "Mining, Quarrying, and Oil and Gas Extraction",
     "22": "Utilities", "23": "Construction", "31": "Manufacturing", "32": "Manufacturing", "33": "Manufacturing",
     "42": "Wholesale Trade", "44": "Retail Trade", "45": "Retail Trade", "48": "Transportation and Warehousing",
@@ -27,7 +19,7 @@ NAICS2_LABELS = {  # public NAICS 2017 sector names
     "71": "Arts, Entertainment, and Recreation", "72": "Accommodation and Food Services",
     "81": "Other Services (except Public Administration)", "92": "Public Administration",
 }
-SOC_MAJOR = {  # role families = SOC 2018 major groups
+SOC_MAJOR = {
     "11": "Management", "13": "Business and Financial Operations", "15": "Computer and Mathematical",
     "17": "Architecture and Engineering", "19": "Life, Physical, and Social Science",
     "21": "Community and Social Service", "23": "Legal", "25": "Educational Instruction and Library",
@@ -40,10 +32,10 @@ SOC_MAJOR = {  # role families = SOC 2018 major groups
 }
 DEGREES = ("high school", "associate", "bachelor", "master", "mba", "doctor")
 SCALES = {"Startup(<50)": "S", "Small(50-200)": "S", "Medium(200-1k)": "M", "Large(1k-10k)": "L",
-          "Enterprise(>10k)": "XL"}  # company-size classes -> the paper's codes
+          "Enterprise(>10k)": "XL"}
 INTENSITIES = ("low", "moderate", "high", "extreme")
 
-SIDE_WORDS = {  # Appendix A.4 table of side-dependent placeholder values (company side = employer)
+SIDE_WORDS = {
     "employer": {"fixed_key": "the_job_posting", "fixed_label": "job posting being filled",
                  "items": "candidates", "item": "candidate", "outcome": "the candidate actually hired",
                  "req_prefix": "jd_*", "eff_prefix": "seeker_*", "max_ops": "3"},
@@ -58,7 +50,6 @@ _PLACEHOLDER = re.compile(r"\{([a-z0-9_]+)\}")
 
 
 def fill(template, **values):
-    """Replace every {name} of `template` by str(values[name]) in one pass (inserted text is not re-scanned)."""
     return _PLACEHOLDER.sub(lambda m: str(values[m.group(1)]), template)
 
 
@@ -66,7 +57,6 @@ def naics_label(code):
     return NAICS2_LABELS.get(code, "unlabeled")
 
 
-# Appendix A.1 Employer Agent
 EMPLOYER_PROMPT = """You are an HR recruiter at the hiring company below. Screen the {n} applicants and rank them
 by how well each FITS this role. Reward fit to the requisition, not generic prestige.
 
@@ -115,7 +105,6 @@ ranked_uids MUST contain ALL {n} uids exactly once. scores MUST cover ALL {n} ui
 rationale_top5 MUST have 5 keys = first 5 of ranked_uids.
 """
 
-# Appendix A.2 Seeker Agent
 SEEKER_PROMPT = """You are a job seeker reviewing {n} job postings. Rank them by how well each fits YOUR
 profile, goals, and what you would realistically take.
 
@@ -162,7 +151,6 @@ ranked_job_keys MUST contain ALL {n} job_keys exactly once. scores MUST cover AL
 rationale_top5 MUST have 5 keys = first 5 of ranked_job_keys.
 """
 
-# Appendix A.4 Insight Extraction (split around its applicability vocabulary)
 VOCABULARY = """Positive keys:
   seeker_seniority_min / _max        int 1-7
   seeker_degree_in                   subset of ["high school", "associate", "bachelor",
@@ -176,7 +164,7 @@ VOCABULARY = """Positive keys:
                                      to widen
   jd_seniority_min / _max            int 1-7
   jd_role_family_in                  [role families]
-  jd_company_scale_in                subset of ["S", "M", "L", "XL"]
+  jd_company_scale_in                subset of ["Startup", "Small", "Medium", "Large", "Enterprise"]
   jd_salary_min / _max               int USD
   jd_work_intensity_in               subset of ["low", "moderate", "high", "extreme"]
 Negative keys - matching ANY listed value disqualifies, i.e. the rule is about {items} that
@@ -270,7 +258,6 @@ A strict JSON array only, nothing before or after. Each element:
 Now take a deep breath and think step by step.
 """
 
-# Appendix A.5 Insight Consolidation
 CONSOLIDATE_PROMPT = """You maintain the rule library of a hiring-simulation ranker. Below are all rules of ONE
 taxonomy cell: the current library and the insights newly extracted for it. Consolidate
 them so that each regularity is stated once.
@@ -321,7 +308,6 @@ Each element:
 Now take a deep breath and think step by step.
 """
 
-# Appendix A.6 Insight Verification
 VERIFY_PROMPT = """You check one rule of a hiring-simulation ranker against one ranking call. The real
 outcome of the call is known. Judge whether the outcome supports the rule.
 

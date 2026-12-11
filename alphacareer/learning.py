@@ -1,13 +1,3 @@
-"""Learning: insight extraction from mismatches (Sec. 5.2, Appendix A.4).
-
-The record of a failed ranking holds the agent's own view, the top N_ABOVE counterparts ranked above the
-realized one, the realized one, the N_BELOW just below it (utility ranks under L_{t-1}; scores, evidence
-and as-of record of each) and the per-dimension gap between the mean score of all of M(x) and y*; this
-record and the verification record round a seeker's salary to the nearest 1,000. The extractor sees it
-with the industry's current insights and returns ADD operations; code validates each scope
-(scope.validate), pins the industry to I(x), sets the provenance and id, and drops repeats within a round.
-Theory anchoring and the guardrail are stated in the prompt and not re-checked by code.
-"""
 import json
 import math
 
@@ -22,14 +12,11 @@ TEXT = ("claim", "mechanism", "condition_text", "inapplicability")
 
 
 def window(order, gt):
-    """(top min(N_ABOVE, pos) of the ranking, pos of y*, the N_BELOW just below y*)."""
     pos = order.index(gt)
     return order[:min(N_ABOVE, pos)], pos, order[pos + 1:pos + 1 + N_BELOW]
 
 
 def rounded(view):
-    """A view as the learning and verification records show it: a seeker's salary rounded to the nearest 1,000
-    (half up)."""
     if "salary" not in view:
         return view
     x = as_salary(view["salary"])
@@ -46,7 +33,6 @@ def item(case, y):
 
 
 def record(case):
-    """The complete record of one ranking (the {case} of the extraction prompt)."""
     tr, order = case.trace, case.order
     above, pos, below = window(order, tr["gt"])
     gaps = {}
@@ -81,12 +67,10 @@ def text(v):
 
 
 def sub_label(v):
-    """taxonomy_l2: the LLM's sub-label in lowercase, or None."""
     return text(v).lower() or None
 
 
 def _insight(op, case, t, n_above):
-    """The insight of one ADD operation, or None if it is invalid."""
     d = op.get("insight") if isinstance(op, dict) and str(op.get("op", "")).strip().upper() == "ADD" else None
     side = case.trace["side"]
     if not isinstance(d, dict) or d.get("taxonomy_l1") not in AXES[side]:
@@ -104,7 +88,6 @@ def _insight(op, case, t, n_above):
 
 
 def extract(mismatches, lib, t, llm, workers=16):
-    """New insights of round t from the mismatch cases (each with its order under L_{t-1})."""
     replies = pmap(lambda c: llm(prompt(c, lib)), mismatches, workers)
     out, seen = [], set()
     for case, reply in zip(mismatches, replies):

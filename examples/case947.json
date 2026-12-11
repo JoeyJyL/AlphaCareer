@@ -1,5 +1,5 @@
 {
- "about": "Pseudonymized replay of test scenario 947, the case study of the paper (Sec. 6.6, Appendix C). employer: the agribusiness posting ranks the 38 candidates (of 40) that the LLM evaluated; seeker: the realized hire B ranks its 20 postings. Each counterpart keeps the recorded Qwen3.5-9B output (six scores in the side's axis order, holistic position h) and its view: what scopes and pair features read, as of the start of the realized hire (history oldest first; employer side without the posting's own (company, role)). Pseudonymized: candidates A-E as in the paper, else c<h>; postings by role slug; companies org-1, org-2, ... by first appearance; no names, user ids, company ids or dates; current salaries rounded to the nearest 1,000 (c16 to a multiple of 500, as 1,000 would cross a scope bound), and 29 of the 30 salary-band edges of the postings the paper does not show likewise (the rest would cross one). Minimized: a history entry keeps its company or role only where it equals that of a posting in the call, its role family and seniority only as the last entry; display keeps the paper's row labels, rationale only A's evidence (quoted in the paper). reference.<side>[id] is what this package computes with the shipped library (skill_match exact): scope features, pair features, u and rank under beta (u, rank) and beta_cross_industry (u_cross_industry, rank_cross_industry); agents: features only.",
+ "about": "Pseudonymized replay of test scenario 947, the case study of the paper (Sec. 6.6, Appendix E). employer: the agribusiness posting ranks the 38 candidates (of 40) that the LLM evaluated; seeker: the realized hire B ranks its 20 postings. Each counterpart keeps the recorded Qwen3.5-9B output (six scores in the side's axis order, holistic position h) and its view: what scopes and pair features read, as of the start of the realized hire (history oldest first; employer side without the posting's own (company, role)). Pseudonymized: candidates A-E as in the paper, else c<h>; postings by role slug; companies org-1, org-2, ... by first appearance; no names, user ids, company ids or dates; current salaries rounded to the nearest 1,000 (c16 to a multiple of 500, as 1,000 would cross a scope bound), and 29 of the 30 salary-band edges of the postings the paper does not show likewise (the rest would cross one). Minimized: a history entry keeps its company or role only where it equals that of a posting in the call, its role family and seniority only as the last entry; display keeps the paper's row labels, rationale only A's evidence (quoted in the paper). reference.<side>[id] is what this package computes with the shipped library (skill_match exact): scope features, pair features, u and rank under beta (u, rank) and beta_cross_industry (u_cross_industry, rank_cross_industry); agents: features only.",
  "scenario": 947,
  "employer": {
   "call": "E|947|social-media-marketing",
@@ -4138,9 +4138,9 @@
      "j2j": 0.0,
      "role_ever": 1.0
     },
-    "u": 2.932312198577438,
+    "u": 4.247696965892079,
     "rank": 4,
-    "u_cross_industry": 7.650519481235234,
+    "u_cross_industry": 8.965904248549876,
     "rank_cross_industry": 3
    },
    "B": {
@@ -4172,9 +4172,9 @@
      "j2j": 0.001295720372681249,
      "role_ever": 1.0
     },
-    "u": 4.260048731505459,
+    "u": 5.5754334988201,
     "rank": 1,
-    "u_cross_industry": 8.634791415416817,
+    "u_cross_industry": 9.950176182731457,
     "rank_cross_industry": 1
    },
    "C": {
@@ -4202,9 +4202,9 @@
      "j2j": 0.0,
      "role_ever": 0.0
     },
-    "u": 1.0206639324853182,
+    "u": 2.336048699799959,
     "rank": 10,
-    "u_cross_industry": 5.790935364876414,
+    "u_cross_industry": 7.106320132191055,
     "rank_cross_industry": 7
    },
    "D": {
@@ -4236,9 +4236,9 @@
      "j2j": 0.0005360570640619091,
      "role_ever": 1.0
     },
-    "u": 1.673053117242326,
+    "u": 2.988437884556967,
     "rank": 7,
-    "u_cross_industry": 6.226051797033582,
+    "u_cross_industry": 7.541436564348223,
     "rank_cross_industry": 6
    },
    "c05": {
@@ -4267,9 +4267,9 @@
      "j2j": 0.001295720372681249,
      "role_ever": 1.0
     },
-    "u": 2.9550949271858578,
+    "u": 4.270479694500499,
     "rank": 3,
-    "u_cross_industry": 6.55473106545465,
+    "u_cross_industry": 7.870115832769291,
     "rank_cross_industry": 5
    },
    "E": {
@@ -4299,9 +4299,9 @@
      "j2j": 0.0013916574609502768,
      "role_ever": 1.0
     },
-    "u": 3.3886377909164143,
+    "u": 4.704022558231055,
     "rank": 2,
-    "u_cross_industry": 7.703266786434022,
+    "u_cross_industry": 9.018651553748663,
     "rank_cross_industry": 2
    },
    "c07": {
@@ -4330,9 +4330,9 @@
      "j2j": 0.003439350516557193,
      "role_ever": 0.0
     },
-    "u": 1.3996488728520655,
+    "u": 2.7150336401667063,
     "rank": 9,
-    "u_cross_industry": 5.076442115048149,
+    "u_cross_industry": 6.39182688236279,
     "rank_cross_industry": 10
    },
    "c08": {
@@ -4361,9 +4361,9 @@
      "j2j": 0.395694734117862,
      "role_ever": 0.0
     },
-    "u": -0.6437653902178122,
+    "u": 0.6716193770968288,
     "rank": 32,
-    "u_cross_industry": 2.6077216999811528,
+    "u_cross_industry": 3.923106467295794,
     "rank_cross_industry": 34
    },
    "c09": {
@@ -4391,9 +4391,9 @@
      "j2j": 0.0005808430796833145,
      "role_ever": 0.0
     },
-    "u": -0.012812156636589966,
+    "u": 1.302572610678051,
     "rank": 18,
-    "u_cross_industry": 5.002873032247966,
+    "u_cross_industry": 6.318257799562607,
     "rank_cross_industry": 11
    },
    "c10": {
@@ -4421,9 +4421,9 @@
      "j2j": 0.003439350516557193,
      "role_ever": 0.0
     },
-    "u": 2.2345175517226936,
+    "u": 3.5499023190373347,
     "rank": 5,
-    "u_cross_industry": 6.999825760533343,
+    "u_cross_industry": 8.315210527847984,
     "rank_cross_industry": 4
    },
    "c11": {
@@ -4453,9 +4453,9 @@
      "j2j": 0.004967659061714922,
      "role_ever": 0.0
     },
-    "u": 0.5147427078925232,
+    "u": 1.8301274752071643,
     "rank": 15,
-    "u_cross_industry": 4.256269390871081,
+    "u_cross_industry": 5.571654158185722,
     "rank_cross_industry": 15
    },
    "c12": {
@@ -4484,9 +4484,9 @@
      "j2j": 0.001012198082030055,
      "role_ever": 0.0
     },
-    "u": 0.747906821360314,
+    "u": 2.063291588674955,
     "rank": 12,
-    "u_cross_industry": 3.794198318843752,
+    "u_cross_industry": 5.109583086158393,
     "rank_cross_industry": 25
    },
    "c13": {
@@ -4517,9 +4517,9 @@
      "j2j": 0.0005360570640619091,
      "role_ever": 1.0
     },
-    "u": 1.630235702809814,
+    "u": 2.945620470124455,
     "rank": 8,
-    "u_cross_industry": 4.528646128068582,
+    "u_cross_industry": 5.844030895383223,
     "rank_cross_industry": 13
    },
    "c14": {
@@ -4549,9 +4549,9 @@
      "j2j": 0.0005360570640619091,
      "role_ever": 0.0
     },
-    "u": 0.8063382753207806,
+    "u": 2.1217230426354217,
     "rank": 11,
-    "u_cross_industry": 4.450239146207006,
+    "u_cross_industry": 5.765623913521647,
     "rank_cross_industry": 14
    },
    "c15": {
@@ -4580,9 +4580,9 @@
      "j2j": 0.0,
      "role_ever": 0.0
     },
-    "u": 0.649603791194324,
+    "u": 1.964988558508965,
     "rank": 13,
-    "u_cross_industry": 4.000959664326773,
+    "u_cross_industry": 5.316344431641414,
     "rank_cross_industry": 21
    },
    "c16": {
@@ -4612,9 +4612,9 @@
      "j2j": 0.0008975634473851706,
      "role_ever": 0.0
     },
-    "u": -0.27778090064453154,
+    "u": 1.0376038666701095,
     "rank": 26,
-    "u_cross_industry": 4.066439561969295,
+    "u_cross_industry": 5.381824329283936,
     "rank_cross_industry": 17
    },
    "c17": {
@@ -4643,9 +4643,9 @@
      "j2j": 0.0005808430796833145,
      "role_ever": 0.0
     },
-    "u": -0.040026167722745226,
+    "u": 1.275358599591896,
     "rank": 19,
-    "u_cross_industry": 4.0273564395820145,
+    "u_cross_industry": 5.3427412068966555,
     "rank_cross_industry": 20
    },
    "c18": {
@@ -4672,9 +4672,9 @@
      "j2j": 0.0,
      "role_ever": 0.0
     },
-    "u": 0.2742408099580359,
+    "u": 1.589625577272677,
     "rank": 16,
-    "u_cross_industry": 4.789418881645603,
+    "u_cross_industry": 6.104803648960244,
     "rank_cross_industry": 12
    },
    "c19": {
@@ -4702,9 +4702,9 @@
      "j2j": 0.0007723215073483395,
      "role_ever": 0.0
     },
-    "u": -0.06841794183171618,
+    "u": 1.246966825482925,
     "rank": 20,
-    "u_cross_industry": 3.3515536554059215,
+    "u_cross_industry": 4.666938422720563,
     "rank_cross_industry": 29
    },
    "c20": {
@@ -4732,9 +4732,9 @@
      "j2j": 0.395694734117862,
      "role_ever": 0.0
     },
-    "u": -2.078863541091186,
+    "u": -0.7634787737765452,
     "rank": 38,
-    "u_cross_industry": 3.588632346295582,
+    "u_cross_industry": 4.904017113610223,
     "rank_cross_industry": 26
    },
    "c21": {
@@ -4764,9 +4764,9 @@
      "j2j": 0.0,
      "role_ever": 0.0
     },
-    "u": -0.3398815276720568,
+    "u": 0.9755032396425842,
     "rank": 27,
-    "u_cross_industry": 2.5567534231735864,
+    "u_cross_industry": 3.8721381904882275,
     "rank_cross_industry": 35
    },
    "c22": {
@@ -4795,9 +4795,9 @@
      "j2j": 0.0,
      "role_ever": 0.0
     },
-    "u": -1.8907328895859907,
+    "u": -0.5753481222713497,
     "rank": 36,
-    "u_cross_industry": 2.4302516962682326,
+    "u_cross_industry": 3.7456364635828736,
     "rank_cross_industry": 36
    },
    "c23": {
@@ -4827,9 +4827,9 @@
      "j2j": 0.0005360570640619091,
      "role_ever": 0.0
     },
-    "u": 1.725172225013736,
+    "u": 3.0405569923283773,
     "rank": 6,
-    "u_cross_industry": 4.052323884643772,
+    "u_cross_industry": 5.367708651958413,
     "rank_cross_industry": 18
    },
    "c24": {
@@ -4856,9 +4856,9 @@
      "j2j": 0.001012198082030055,
      "role_ever": 0.0
     },
-    "u": 0.630868031785075,
+    "u": 1.946252799099716,
     "rank": 14,
-    "u_cross_industry": 3.369417690681529,
+    "u_cross_industry": 4.68480245799617,
     "rank_cross_industry": 28
    },
    "c25": {
@@ -4886,9 +4886,9 @@
      "j2j": 0.0005360570640619091,
      "role_ever": 0.0
     },
-    "u": 0.25122310665788056,
+    "u": 1.5666078739725215,
     "rank": 17,
-    "u_cross_industry": 5.769400364756227,
+    "u_cross_industry": 7.084785132070868,
     "rank_cross_industry": 8
    },
    "c26": {
@@ -4918,9 +4918,9 @@
      "j2j": 0.0019158823062757958,
      "role_ever": 0.0
     },
-    "u": -0.10880664972349036,
+    "u": 1.2065781175911507,
     "rank": 21,
-    "u_cross_industry": 4.027701250110145,
+    "u_cross_industry": 5.343086017424786,
     "rank_cross_industry": 19
    },
    "c27": {
@@ -4948,9 +4948,9 @@
      "j2j": 0.0,
      "role_ever": 0.0
     },
-    "u": -0.2630434430633611,
+    "u": 1.05234132425128,
     "rank": 25,
-    "u_cross_industry": 3.847236280235004,
+    "u_cross_industry": 5.162621047549646,
     "rank_cross_industry": 23
    },
    "c28": {
@@ -4979,9 +4979,9 @@
      "j2j": 0.0008218123849050381,
      "role_ever": 0.0
     },
-    "u": -0.3971532674452412,
+    "u": 0.9182314998693999,
     "rank": 29,
-    "u_cross_industry": 2.8717250098090763,
+    "u_cross_industry": 4.187109777123718,
     "rank_cross_industry": 31
    },
    "c29": {
@@ -5014,9 +5014,9 @@
      "j2j": 0.0008218123849050381,
      "role_ever": 0.0
     },
-    "u": -0.5923634313508417,
+    "u": 0.7230213359637994,
     "rank": 31,
-    "u_cross_industry": 1.5047230403143859,
+    "u_cross_industry": 2.820107807629027,
     "rank_cross_industry": 38
    },
    "c30": {
@@ -5043,9 +5043,9 @@
      "j2j": 0.0,
      "role_ever": 0.0
     },
-    "u": -0.7594350510795403,
+    "u": 0.5559497162351007,
     "rank": 34,
-    "u_cross_industry": 3.55098415120328,
+    "u_cross_industry": 4.866368918517921,
     "rank_cross_industry": 27
    },
    "c31": {
@@ -5075,9 +5075,9 @@
      "j2j": 0.0005360570640619091,
      "role_ever": 0.0
     },
-    "u": -1.1508852624363217,
+    "u": 0.16449950487831932,
     "rank": 35,
-    "u_cross_industry": 3.107731705375974,
+    "u_cross_industry": 4.423116472690615,
     "rank_cross_industry": 30
    },
    "c32": {
@@ -5105,9 +5105,9 @@
      "j2j": 0.0005360570640619091,
      "role_ever": 0.0
     },
-    "u": -0.25531251818900796,
+    "u": 1.0600722491256331,
     "rank": 22,
-    "u_cross_industry": 4.095493362930552,
+    "u_cross_industry": 5.410878130245193,
     "rank_cross_industry": 16
    },
    "c33": {
@@ -5139,9 +5139,9 @@
      "j2j": 0.004967659061714922,
      "role_ever": 0.0
     },
-    "u": -0.3692030800330479,
+    "u": 0.9461816872815931,
     "rank": 28,
-    "u_cross_industry": 2.792802074694325,
+    "u_cross_industry": 4.1081868420089656,
     "rank_cross_industry": 32
    },
    "c34": {
@@ -5167,9 +5167,9 @@
      "j2j": 0.0008218123849050381,
      "role_ever": 0.0
     },
-    "u": -0.25822078402769477,
+    "u": 1.0571639832869462,
     "rank": 23,
-    "u_cross_industry": 3.820590857022059,
+    "u_cross_industry": 5.1359756243367,
     "rank_cross_industry": 24
    },
    "c35": {
@@ -5197,9 +5197,9 @@
      "j2j": 0.0013916574609502768,
      "role_ever": 0.0
     },
-    "u": -0.6551575792493586,
+    "u": 0.6602271880652825,
     "rank": 33,
-    "u_cross_industry": 3.992826611896295,
+    "u_cross_industry": 5.308211379210936,
     "rank_cross_industry": 22
    },
    "c36": {
@@ -5228,9 +5228,9 @@
      "j2j": 0.0008218123849050381,
      "role_ever": 0.0
     },
-    "u": -0.26059095926787684,
+    "u": 1.0547938080467643,
     "rank": 24,
-    "u_cross_industry": 5.238120473730272,
+    "u_cross_industry": 6.553505241044913,
     "rank_cross_industry": 9
    },
    "c37": {
@@ -5260,9 +5260,9 @@
      "j2j": 0.0009087916197310734,
      "role_ever": 0.0
     },
-    "u": -0.5837107776106327,
+    "u": 0.7316739897040083,
     "rank": 30,
-    "u_cross_industry": 2.4258914179168563,
+    "u_cross_industry": 3.7412761852314973,
     "rank_cross_industry": 37
    },
    "c38": {
@@ -5296,9 +5296,9 @@
      "j2j": 0.0005808430796833145,
      "role_ever": 0.0
     },
-    "u": -2.047923619734462,
+    "u": -0.7325388524198209,
     "rank": 37,
-    "u_cross_industry": 2.6809410256699104,
+    "u_cross_industry": 3.9963257929845515,
     "rank_cross_industry": 33
    },
    "social-media-marketing": {
@@ -5332,9 +5332,9 @@
      "j2j": 0.011652431415399934,
      "role_ever": 0.0
     },
-    "u": 4.4283909205311955,
+    "u": 6.324876719938873,
     "rank": 2,
-    "u_cross_industry": 3.820331236361358,
+    "u_cross_industry": 5.7168170357690355,
     "rank_cross_industry": 2
    },
    "services-sales": {
@@ -5354,9 +5354,9 @@
      "j2j": 0.06252174081713144,
      "role_ever": 0.0
     },
-    "u": 0.5711556515361326,
+    "u": 2.46764145094381,
     "rank": 7,
-    "u_cross_industry": -2.1589896449421415,
+    "u_cross_industry": -0.26250384553446415,
     "rank_cross_industry": 10
    },
    "teaching": {
@@ -5376,9 +5376,9 @@
      "j2j": 0.12071148238428066,
      "role_ever": 0.0
     },
-    "u": 3.4790171792115574,
+    "u": 5.3755029786192345,
     "rank": 4,
-    "u_cross_industry": 1.5422953439442408,
+    "u_cross_industry": 3.4387811433519184,
     "rank_cross_industry": 3
    },
    "coordinator": {
@@ -5398,9 +5398,9 @@
      "j2j": 0.12071148238428066,
      "role_ever": 0.0
     },
-    "u": 3.7463262946761358,
+    "u": 5.642812094083813,
     "rank": 3,
-    "u_cross_industry": 0.40312820512589864,
+    "u_cross_industry": 2.2996140045335762,
     "rank_cross_industry": 5
    },
    "retail-sales": {
@@ -5420,9 +5420,9 @@
      "j2j": 0.014723624913521657,
      "role_ever": 0.0
     },
-    "u": 1.5243990538573085,
+    "u": 3.420884853264986,
     "rank": 5,
-    "u_cross_industry": 1.376191832405749,
+    "u_cross_industry": 3.2726776318134263,
     "rank_cross_industry": 4
    },
    "social-media-marketing": {
@@ -5442,9 +5442,9 @@
      "j2j": 0.001295720372681249,
      "role_ever": 1.0
     },
-    "u": 5.956828330185976,
+    "u": 7.853314129593653,
     "rank": 1,
-    "u_cross_industry": 5.765169727908222,
+    "u_cross_industry": 7.661655527315899,
     "rank_cross_industry": 1
    },
    "staffing-consultant": {
@@ -5464,9 +5464,9 @@
      "j2j": 0.06252174081713144,
      "role_ever": 0.0
     },
-    "u": 0.2853752169654231,
+    "u": 2.1818610163731007,
     "rank": 9,
-    "u_cross_industry": -2.0314154621053153,
+    "u_cross_industry": -0.13492966269763795,
     "rank_cross_industry": 8
    },
    "operations": {
@@ -5486,9 +5486,9 @@
      "j2j": 0.001295720372681249,
      "role_ever": 0.0
     },
-    "u": 1.2859874083578136,
+    "u": 3.182473207765491,
     "rank": 6,
-    "u_cross_industry": -0.9768362894332163,
+    "u_cross_industry": 0.919649509974461,
     "rank_cross_industry": 6
    },
    "bookkeeper": {
@@ -5508,9 +5508,9 @@
      "j2j": 0.001295720372681249,
      "role_ever": 0.0
     },
-    "u": -1.6319647813405975,
+    "u": 0.26452101806707984,
     "rank": 15,
-    "u_cross_industry": -2.0471861152879733,
+    "u_cross_industry": -0.15070031588029598,
     "rank_cross_industry": 9
    },
    "security": {
@@ -5530,9 +5530,9 @@
      "j2j": 0.001295720372681249,
      "role_ever": 0.0
     },
-    "u": -0.48686943376774156,
+    "u": 1.4096163656399359,
     "rank": 11,
-    "u_cross_industry": -2.9965197830935524,
+    "u_cross_industry": -1.100033983685875,
     "rank_cross_industry": 14
    },
    "it-technician": {
@@ -5552,9 +5552,9 @@
      "j2j": 0.001295720372681249,
      "role_ever": 0.0
     },
-    "u": -0.2793989191747342,
+    "u": 1.6170868802329432,
     "rank": 10,
-    "u_cross_industry": -2.5209494458353667,
+    "u_cross_industry": -0.6244636464276894,
     "rank_cross_industry": 12
    },
    "distributor": {
@@ -5574,9 +5574,9 @@
      "j2j": 0.029658030686072298,
      "role_ever": 0.0
     },
-    "u": -1.004168745172076,
+    "u": 0.8923170542356014,
     "rank": 13,
-    "u_cross_industry": -3.415715198559662,
+    "u_cross_industry": -1.5192293991519847,
     "rank_cross_industry": 15
    },
    "information-security-engineer": {
@@ -5596,9 +5596,9 @@
      "j2j": 0.001295720372681249,
      "role_ever": 0.0
     },
-    "u": -2.2037070033317496,
+    "u": -0.30722120392407226,
     "rank": 16,
-    "u_cross_industry": -4.656595704205754,
+    "u_cross_industry": -2.7601099047980773,
     "rank_cross_industry": 19
    },
    "maintenance": {
@@ -5618,9 +5618,9 @@
      "j2j": 0.014723624913521657,
      "role_ever": 0.0
     },
-    "u": -1.5615634887063987,
+    "u": 0.33492231070127865,
     "rank": 14,
-    "u_cross_industry": -3.610850907188083,
+    "u_cross_industry": -1.7143651077804056,
     "rank_cross_industry": 16
    },
    "technical-product": {
@@ -5640,9 +5640,9 @@
      "j2j": 0.029658030686072298,
      "role_ever": 0.0
     },
-    "u": -2.367403500240777,
+    "u": -0.4709177008330998,
     "rank": 17,
-    "u_cross_industry": -2.827005830362562,
+    "u_cross_industry": -0.9305200309548847,
     "rank_cross_industry": 13
    },
    "data-scientist": {
@@ -5662,9 +5662,9 @@
      "j2j": 0.001295720372681249,
      "role_ever": 0.0
     },
-    "u": -3.2426276795641145,
+    "u": -1.346141880156437,
     "rank": 20,
-    "u_cross_industry": -4.227579924968257,
+    "u_cross_industry": -2.33109412556058,
     "rank_cross_industry": 17
    },
    "marketing-communications": {
@@ -5684,9 +5684,9 @@
      "j2j": 0.08731758727038788,
      "role_ever": 0.0
     },
-    "u": -2.6123857615796235,
+    "u": -0.7158999621719462,
     "rank": 18,
-    "u_cross_industry": -4.282160015149541,
+    "u_cross_industry": -2.3856742157418642,
     "rank_cross_industry": 18
    },
    "medical-affairs": {
@@ -5706,9 +5706,9 @@
      "j2j": 0.009876958289959461,
      "role_ever": 0.0
     },
-    "u": -3.2338831639152867,
+    "u": -1.3373973645076094,
     "rank": 19,
-    "u_cross_industry": -5.224076440306974,
+    "u_cross_industry": -3.327590640899297,
     "rank_cross_industry": 20
    },
    "technical-service": {
@@ -5728,9 +5728,9 @@
      "j2j": 0.009876958289959461,
      "role_ever": 0.0
     },
-    "u": -0.6288997600686497,
+    "u": 1.2675860393390277,
     "rank": 12,
-    "u_cross_industry": -1.521341289352978,
+    "u_cross_industry": 0.3751445100546993,
     "rank_cross_industry": 7
    },
    "front-receptionist": {
@@ -5750,9 +5750,9 @@
      "j2j": 0.001295720372681249,
      "role_ever": 0.0
     },
-    "u": 0.5545991600715465,
+    "u": 2.451084959479224,
     "rank": 8,
-    "u_cross_industry": -2.1885310936800066,
+    "u_cross_industry": -0.2920452942723293,
     "rank_cross_industry": 11
    },
    "B": {
